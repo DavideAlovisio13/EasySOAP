@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SINTETICO, DI RIFERIMENTO: esempio di contenuto del soap:Body, dati inventati. -->
+<GetParameter xmlns="urn:example:easysoap:synthetic-reference:cnc-gateway:v1">
+  <machineId>SIM-CNC-01</machineId>
+  <name>SPINDLE.MAX_RPM</name>
+</GetParameter>

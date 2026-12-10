@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SINTETICO, DI RIFERIMENTO: esempio di contenuto del soap:Body, dati inventati. -->
+<GetMachineStateResponse xmlns="urn:example:easysoap:synthetic-reference:cnc-gateway:v1">
+  <state>
+    <machineId>SIM-CNC-01</machineId>
+    <timestamp>2026-12-10T09:30:00Z</timestamp>
+    <mode>AUTOMATIC</mode>
+    <execution>ACTIVE</execution>
+    <activeProgram>
+      <name>O1234</name>
+      <path>//CNC_MEM/USER/PATH1/O1234</path>
+      <blockNumber>120</blockNumber>
+    </activeProgram>
+    <overrides>
+      <feedPercent>100</feedPercent>
+      <spindlePercent>95</spindlePercent>
+      <rapidPercent>50</rapidPercent>
+    </overrides>
+  </state>
+</GetMachineStateResponse>

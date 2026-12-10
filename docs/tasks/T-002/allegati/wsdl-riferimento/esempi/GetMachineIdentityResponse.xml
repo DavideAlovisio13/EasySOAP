@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SINTETICO, DI RIFERIMENTO: esempio di contenuto del soap:Body, dati inventati. -->
+<GetMachineIdentityResponse xmlns="urn:example:easysoap:synthetic-reference:cnc-gateway:v1">
+  <identity>
+    <machineId>SIM-CNC-01</machineId>
+    <manufacturer>Example Machine Builder</manufacturer>
+    <model>Synthetic Mill 500</model>
+    <controlFamily>synthetic</controlFamily>
+    <firmwareVersion>1.0.0-sim</firmwareVersion>
+    <serialNumber>SIM-0000001</serialNumber>
+    <gatewayProduct>Synthetic Reference Gateway</gatewayProduct>
+    <gatewayVersion>1.0.0-synthetic</gatewayVersion>
+  </identity>
+</GetMachineIdentityResponse>

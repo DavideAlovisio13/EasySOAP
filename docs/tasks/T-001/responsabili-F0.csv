@@ -1,0 +1,16 @@
+ID,Titolo,Responsabile (agente),Supporto (agenti),Accountable umano,Azione umana richiesta
+T-001,"Kick-off, RACI e cadenza SAL",pm-orchestratore,,Davide,Approvazione RACI da Produzione e IT/OT
+T-002,Risposte alle domande aperte 1–5,architetto-software,,Davide,Risposte e WSDL forniti da Davide/costruttore CNC
+T-003,Inventario CNC del perimetro,ingegnere-ot-rete,,Referente OT,Censimento fisico delle macchine in reparto
+T-004,Requisiti di conformità e destinazione d'uso,pm-orchestratore,specialista-sicurezza-ot,Davide,Decisione uso interno/prodotto
+T-005,Valutazione del rischio IEC 62443-3-2 (zone e conduit),specialista-sicurezza-ot,ingegnere-ot-rete,Referente IT/OT,Approvazione IT/OT di zone e SL-T
+T-006,Progetto rete di cella e regole firewall,ingegnere-ot-rete,,Referente IT/OT,Configurazione reale di switch/firewall da parte di IT/OT
+T-007,Selezione hardware gateway di cella,architetto-software,ingegnere-ot-rete,Davide,Acquisto hardware
+T-008,PKI OT: CA radice offline e CA intermedia,specialista-sicurezza-ot,,Referente Sicurezza,Cerimonia CA radice offline (persone fisiche)
+T-009,Servizio di enrollment EST (RFC 7030),specialista-sicurezza-ot,sviluppatore-backend,Referente Sicurezza,
+T-010,Vault delle credenziali applicative,specialista-sicurezza-ot,,Referente Sicurezza,
+T-011,Decisioni architetturali (ADR),architetto-software,,Davide,
+T-012,"Repository, CI/CD, firma codice, SBOM",devops-engineer,,Davide,
+T-013,Processo di sviluppo sicuro (IEC 62443-4-1),specialista-sicurezza-ot,,Referente Sicurezza,
+T-014,Banco di prova e simulatori,sviluppatore-protocolli,qa-tester,Davide,
+T-015,Gate G1 – IT/OT approva l'architettura,pm-orchestratore,,Referente IT/OT,Gate G1: verbale firmato IT/OT
