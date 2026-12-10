@@ -1,0 +1,7 @@
+# File esclusi dal grafo graphify (oltre a quelli in .gitignore)
+# Copie dello stesso database dei controlli CNC: la fonte nel grafo è cnc_controls_db.json
+data/cnc_controls_db.xlsx
+data/cnc_controls_db.csv
+# Uscite di graphify e skill installata
+graphify-out/
+.claude/skills/

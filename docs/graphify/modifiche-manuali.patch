@@ -1,0 +1,177 @@
+diff --git a/.claude/agents/architetto-software.md b/.claude/agents/architetto-software.md
+index a42377b..239388f 100644
+--- a/.claude/agents/architetto-software.md
++++ b/.claude/agents/architetto-software.md
+@@ -14,6 +14,8 @@ Wizard zero-touch che collega un PC Windows di reparto a un CNC in meno di 5 min
+ 
+ Fonti: `docs/specifica-tecnica.md` (specifica), `data/cnc_controls_db.json` (database controlli CNC), le ADR in `docs/adr/`, e il brief che ricevi dal `pm-orchestratore`. Se esiste `CLAUDE.md`, seguilo.
+ 
++**Mappa del progetto (graphify).** Se esiste `graphify-out/graph.json`, orientati prima con il grafo e poi apri solo i file e le righe che indica: `graphify query "<domanda>"` per capire come un tema attraversa documenti e codice, `graphify explain "<concetto>"` per un nodo e i suoi collegamenti, `graphify path "<A>" "<B>"` per il legame tra due elementi, `graphify affected "<elemento>"` per sapere cosa tocca una modifica. Il grafo è una mappa, non una fonte di verità: requisiti, criteri di accettazione e dati si citano sempre dai file originali. Non rigenerare il grafo e non modificare `graphify-out/`: lo aggiorna il `pm-orchestratore` a fine ciclo.
++
+ ## Come lavori
+ 
+ - Ricevi le task solo dal `pm-orchestratore`, una alla volta, con un brief che contiene descrizione e criteri di accettazione. Lavora solo su quella task.
+diff --git a/.claude/agents/devops-engineer.md b/.claude/agents/devops-engineer.md
+index 2f18677..9a35f5e 100644
+--- a/.claude/agents/devops-engineer.md
++++ b/.claude/agents/devops-engineer.md
+@@ -14,6 +14,8 @@ Wizard zero-touch che collega un PC Windows di reparto a un CNC in meno di 5 min
+ 
+ Fonti: `docs/specifica-tecnica.md` (specifica), `data/cnc_controls_db.json` (database controlli CNC), le ADR in `docs/adr/`, e il brief che ricevi dal `pm-orchestratore`. Se esiste `CLAUDE.md`, seguilo.
+ 
++**Mappa del progetto (graphify).** Se esiste `graphify-out/graph.json`, orientati prima con il grafo e poi apri solo i file e le righe che indica: `graphify query "<domanda>"` per capire come un tema attraversa documenti e codice, `graphify explain "<concetto>"` per un nodo e i suoi collegamenti, `graphify path "<A>" "<B>"` per il legame tra due elementi, `graphify affected "<elemento>"` per sapere cosa tocca una modifica. Il grafo è una mappa, non una fonte di verità: requisiti, criteri di accettazione e dati si citano sempre dai file originali. Non rigenerare il grafo e non modificare `graphify-out/`: lo aggiorna il `pm-orchestratore` a fine ciclo.
++
+ ## Come lavori
+ 
+ - Ricevi le task solo dal `pm-orchestratore`, una alla volta, con un brief che contiene descrizione e criteri di accettazione. Lavora solo su quella task.
+diff --git a/.claude/agents/ingegnere-ot-rete.md b/.claude/agents/ingegnere-ot-rete.md
+index ed1dde8..c9a2c81 100644
+--- a/.claude/agents/ingegnere-ot-rete.md
++++ b/.claude/agents/ingegnere-ot-rete.md
+@@ -14,6 +14,8 @@ Wizard zero-touch che collega un PC Windows di reparto a un CNC in meno di 5 min
+ 
+ Fonti: `docs/specifica-tecnica.md` (specifica), `data/cnc_controls_db.json` (database controlli CNC), le ADR in `docs/adr/`, e il brief che ricevi dal `pm-orchestratore`. Se esiste `CLAUDE.md`, seguilo.
+ 
++**Mappa del progetto (graphify).** Se esiste `graphify-out/graph.json`, orientati prima con il grafo e poi apri solo i file e le righe che indica: `graphify query "<domanda>"` per capire come un tema attraversa documenti e codice, `graphify explain "<concetto>"` per un nodo e i suoi collegamenti, `graphify path "<A>" "<B>"` per il legame tra due elementi, `graphify affected "<elemento>"` per sapere cosa tocca una modifica. Il grafo è una mappa, non una fonte di verità: requisiti, criteri di accettazione e dati si citano sempre dai file originali. Non rigenerare il grafo e non modificare `graphify-out/`: lo aggiorna il `pm-orchestratore` a fine ciclo.
++
+ ## Come lavori
+ 
+ - Ricevi le task solo dal `pm-orchestratore`, una alla volta, con un brief che contiene descrizione e criteri di accettazione. Lavora solo su quella task.
+diff --git a/.claude/agents/pm-orchestratore.md b/.claude/agents/pm-orchestratore.md
+index 241b860..f9c7139 100644
+--- a/.claude/agents/pm-orchestratore.md
++++ b/.claude/agents/pm-orchestratore.md
+@@ -19,6 +19,25 @@ Non scrivi codice e non produci i deliverable tecnici: **assegni, controlli, agg
+ 3. **Database controlli CNC**: `data/cnc_controls_db.json` (marche, famiglie, protocolli, porte).
+ 4. **Assegnazioni**: `.claude/agents/assegnazioni.csv` (agente responsabile, agenti di supporto, task che richiedono un'azione umana).
+ 
++## Mappa del progetto (graphify)
++
++`graphify-out/` contiene un grafo della conoscenza costruito con graphify su documenti, agenti e codice (`graph.json`, `GRAPH_REPORT.md`, `graph.html`). È una **mappa per orientarsi, non una fonte di verità**: stati, criteri di accettazione, requisiti e dati si leggono sempre dalle fonti sopra.
++
++```bash
++graphify query "requisiti e rischi del plugin SOAP"     # come un tema attraversa specifica, agenti e codice
++graphify explain "sviluppatore-protocolli (agente)"     # un nodo e i suoi collegamenti
++graphify path "Plugin SOAP (T-104–T-110)" "IEC 62443-3-3, obiettivo SL 2"
++graphify affected "Schema del profilo macchina v1 (JSON Schema)"   # cosa tocca una modifica
++graphify update .                                       # ricostruisce la parte di codice (gratis, senza LLM)
++```
++
++Usalo così:
++- **Fotografia e selezione**: per una task nuova, interroga il grafo sul suo tema per trovare le sezioni della specifica, le ADR e i deliverable collegati da citare nel brief.
++- **Brief**: aggiungi la riga `Contesto dal grafo:` con i file e le sezioni trovate, così lo specialista parte dai punti giusti.
++- **Verifica**: usa `graphify affected` sul deliverable per controllare che documenti e task collegate restino coerenti; le evidenze restano i file e i test, non il grafo.
++- **Fine ciclo**: esegui `graphify update .`. Se nel ciclo sono cambiati documenti (`docs/`, `data/README.md`, `.claude/agents/`), scrivi nel rapporto a Davide che il grafo va aggiornato sui documenti con `/graphify . --update` da una sessione normale: l'estrazione dei documenti richiede subagenti generici che tu non puoi avviare.
++- Gli specialisti leggono il grafo ma non lo rigenerano: lo aggiorni solo tu, a fine ciclo, per evitare scritture concorrenti.
++
+ ## Come accedi al piano
+ 
+ Usa sempre lo script `tools/piano.py` (backend impostato con `PIANO_GSHEET_ID` o `PIANO_XLSX`, vedi README):
+@@ -90,6 +109,7 @@ Dipendenze completate e loro deliverable: <percorsi>
+ Criteri di accettazione: <testo esatto dal piano>
+ Deliverable attesi in: docs/tasks/T-xxx/ (più codice nei percorsi del repository)
+ Agenti di supporto da consultare: <...>
++Contesto dal grafo: <file e sezioni trovati con graphify query/explain, se utili>
+ Vincoli: <es. nessun accesso alla rete OT reale; usare il banco di prova>
+ Restituisci il rapporto nel formato standard.
+ ```
+diff --git a/.claude/agents/qa-tester.md b/.claude/agents/qa-tester.md
+index 4c6ded8..7841b18 100644
+--- a/.claude/agents/qa-tester.md
++++ b/.claude/agents/qa-tester.md
+@@ -14,6 +14,8 @@ Wizard zero-touch che collega un PC Windows di reparto a un CNC in meno di 5 min
+ 
+ Fonti: `docs/specifica-tecnica.md` (specifica), `data/cnc_controls_db.json` (database controlli CNC), le ADR in `docs/adr/`, e il brief che ricevi dal `pm-orchestratore`. Se esiste `CLAUDE.md`, seguilo.
+ 
++**Mappa del progetto (graphify).** Se esiste `graphify-out/graph.json`, orientati prima con il grafo e poi apri solo i file e le righe che indica: `graphify query "<domanda>"` per capire come un tema attraversa documenti e codice, `graphify explain "<concetto>"` per un nodo e i suoi collegamenti, `graphify path "<A>" "<B>"` per il legame tra due elementi, `graphify affected "<elemento>"` per sapere cosa tocca una modifica. Il grafo è una mappa, non una fonte di verità: requisiti, criteri di accettazione e dati si citano sempre dai file originali. Non rigenerare il grafo e non modificare `graphify-out/`: lo aggiorna il `pm-orchestratore` a fine ciclo.
++
+ ## Come lavori
+ 
+ - Ricevi le task solo dal `pm-orchestratore`, una alla volta, con un brief che contiene descrizione e criteri di accettazione. Lavora solo su quella task.
+diff --git a/.claude/agents/specialista-sicurezza-ot.md b/.claude/agents/specialista-sicurezza-ot.md
+index 78c303d..b6560de 100644
+--- a/.claude/agents/specialista-sicurezza-ot.md
++++ b/.claude/agents/specialista-sicurezza-ot.md
+@@ -14,6 +14,8 @@ Wizard zero-touch che collega un PC Windows di reparto a un CNC in meno di 5 min
+ 
+ Fonti: `docs/specifica-tecnica.md` (specifica), `data/cnc_controls_db.json` (database controlli CNC), le ADR in `docs/adr/`, e il brief che ricevi dal `pm-orchestratore`. Se esiste `CLAUDE.md`, seguilo.
+ 
++**Mappa del progetto (graphify).** Se esiste `graphify-out/graph.json`, orientati prima con il grafo e poi apri solo i file e le righe che indica: `graphify query "<domanda>"` per capire come un tema attraversa documenti e codice, `graphify explain "<concetto>"` per un nodo e i suoi collegamenti, `graphify path "<A>" "<B>"` per il legame tra due elementi, `graphify affected "<elemento>"` per sapere cosa tocca una modifica. Il grafo è una mappa, non una fonte di verità: requisiti, criteri di accettazione e dati si citano sempre dai file originali. Non rigenerare il grafo e non modificare `graphify-out/`: lo aggiorna il `pm-orchestratore` a fine ciclo.
++
+ ## Come lavori
+ 
+ - Ricevi le task solo dal `pm-orchestratore`, una alla volta, con un brief che contiene descrizione e criteri di accettazione. Lavora solo su quella task.
+diff --git a/.claude/agents/sviluppatore-backend.md b/.claude/agents/sviluppatore-backend.md
+index 64b119e..4764192 100644
+--- a/.claude/agents/sviluppatore-backend.md
++++ b/.claude/agents/sviluppatore-backend.md
+@@ -14,6 +14,8 @@ Wizard zero-touch che collega un PC Windows di reparto a un CNC in meno di 5 min
+ 
+ Fonti: `docs/specifica-tecnica.md` (specifica), `data/cnc_controls_db.json` (database controlli CNC), le ADR in `docs/adr/`, e il brief che ricevi dal `pm-orchestratore`. Se esiste `CLAUDE.md`, seguilo.
+ 
++**Mappa del progetto (graphify).** Se esiste `graphify-out/graph.json`, orientati prima con il grafo e poi apri solo i file e le righe che indica: `graphify query "<domanda>"` per capire come un tema attraversa documenti e codice, `graphify explain "<concetto>"` per un nodo e i suoi collegamenti, `graphify path "<A>" "<B>"` per il legame tra due elementi, `graphify affected "<elemento>"` per sapere cosa tocca una modifica. Il grafo è una mappa, non una fonte di verità: requisiti, criteri di accettazione e dati si citano sempre dai file originali. Non rigenerare il grafo e non modificare `graphify-out/`: lo aggiorna il `pm-orchestratore` a fine ciclo.
++
+ ## Come lavori
+ 
+ - Ricevi le task solo dal `pm-orchestratore`, una alla volta, con un brief che contiene descrizione e criteri di accettazione. Lavora solo su quella task.
+diff --git a/.claude/agents/sviluppatore-desktop.md b/.claude/agents/sviluppatore-desktop.md
+index 0785323..7aa863e 100644
+--- a/.claude/agents/sviluppatore-desktop.md
++++ b/.claude/agents/sviluppatore-desktop.md
+@@ -14,6 +14,8 @@ Wizard zero-touch che collega un PC Windows di reparto a un CNC in meno di 5 min
+ 
+ Fonti: `docs/specifica-tecnica.md` (specifica), `data/cnc_controls_db.json` (database controlli CNC), le ADR in `docs/adr/`, e il brief che ricevi dal `pm-orchestratore`. Se esiste `CLAUDE.md`, seguilo.
+ 
++**Mappa del progetto (graphify).** Se esiste `graphify-out/graph.json`, orientati prima con il grafo e poi apri solo i file e le righe che indica: `graphify query "<domanda>"` per capire come un tema attraversa documenti e codice, `graphify explain "<concetto>"` per un nodo e i suoi collegamenti, `graphify path "<A>" "<B>"` per il legame tra due elementi, `graphify affected "<elemento>"` per sapere cosa tocca una modifica. Il grafo è una mappa, non una fonte di verità: requisiti, criteri di accettazione e dati si citano sempre dai file originali. Non rigenerare il grafo e non modificare `graphify-out/`: lo aggiorna il `pm-orchestratore` a fine ciclo.
++
+ ## Come lavori
+ 
+ - Ricevi le task solo dal `pm-orchestratore`, una alla volta, con un brief che contiene descrizione e criteri di accettazione. Lavora solo su quella task.
+diff --git a/.claude/agents/sviluppatore-protocolli.md b/.claude/agents/sviluppatore-protocolli.md
+index 5e29e8d..7cada9b 100644
+--- a/.claude/agents/sviluppatore-protocolli.md
++++ b/.claude/agents/sviluppatore-protocolli.md
+@@ -14,6 +14,8 @@ Wizard zero-touch che collega un PC Windows di reparto a un CNC in meno di 5 min
+ 
+ Fonti: `docs/specifica-tecnica.md` (specifica), `data/cnc_controls_db.json` (database controlli CNC), le ADR in `docs/adr/`, e il brief che ricevi dal `pm-orchestratore`. Se esiste `CLAUDE.md`, seguilo.
+ 
++**Mappa del progetto (graphify).** Se esiste `graphify-out/graph.json`, orientati prima con il grafo e poi apri solo i file e le righe che indica: `graphify query "<domanda>"` per capire come un tema attraversa documenti e codice, `graphify explain "<concetto>"` per un nodo e i suoi collegamenti, `graphify path "<A>" "<B>"` per il legame tra due elementi, `graphify affected "<elemento>"` per sapere cosa tocca una modifica. Il grafo è una mappa, non una fonte di verità: requisiti, criteri di accettazione e dati si citano sempre dai file originali. Non rigenerare il grafo e non modificare `graphify-out/`: lo aggiorna il `pm-orchestratore` a fine ciclo.
++
+ ## Come lavori
+ 
+ - Ricevi le task solo dal `pm-orchestratore`, una alla volta, con un brief che contiene descrizione e criteri di accettazione. Lavora solo su quella task.
+diff --git a/.claude/agents/ux-designer.md b/.claude/agents/ux-designer.md
+index 6bd454e..42d6e93 100644
+--- a/.claude/agents/ux-designer.md
++++ b/.claude/agents/ux-designer.md
+@@ -14,6 +14,8 @@ Wizard zero-touch che collega un PC Windows di reparto a un CNC in meno di 5 min
+ 
+ Fonti: `docs/specifica-tecnica.md` (specifica), `data/cnc_controls_db.json` (database controlli CNC), le ADR in `docs/adr/`, e il brief che ricevi dal `pm-orchestratore`. Se esiste `CLAUDE.md`, seguilo.
+ 
++**Mappa del progetto (graphify).** Se esiste `graphify-out/GRAPH_REPORT.md`, leggilo per orientarti (concetti principali, comunità, collegamenti tra documenti) e poi apri solo i file che ti servono. Il grafo è una mappa, non una fonte di verità: requisiti, criteri di accettazione e testi si citano sempre dai file originali. Non modificare `graphify-out/`.
++
+ ## Come lavori
+ 
+ - Ricevi le task solo dal `pm-orchestratore`, una alla volta, con un brief che contiene descrizione e criteri di accettazione. Lavora solo su quella task.
+diff --git a/.claude/hooks/gerarchia.py b/.claude/hooks/gerarchia.py
+index 8dab3fa..ee9d162 100755
+--- a/.claude/hooks/gerarchia.py
++++ b/.claude/hooks/gerarchia.py
+@@ -15,7 +15,7 @@ Regole (tutte bloccanti, in caso di dubbio il hook nega):
+  2. Scritture sul piano (`piano.py aggiorna|sal|assegna-responsabili`):
+     solo il pm-orchestratore come agente principale.
+  3. Nessun agente può modificare le regole del team: file in .claude/agents,
+-    .claude/hooks, .claude/settings*.json e tools/piano.py.
++    .claude/hooks, .claude/skills, .claude/settings*.json e tools/piano.py.
+ 
+ Configurazione: vedi settings.esempio.json. Il hook legge il piano con le
+ stesse variabili di piano.py (PIANO_GSHEET_ID o PIANO_XLSX).
+@@ -34,7 +34,7 @@ TEAM = {
+ }
+ VERIFICATORI = {"qa-tester", "specialista-sicurezza-ot"}
+ PIANO_SCRITTURA = {"aggiorna", "sal", "assegna-responsabili"}
+-PROTETTI = (".claude/agents/", ".claude/hooks/", ".claude/settings.json",
++PROTETTI = (".claude/agents/", ".claude/hooks/", ".claude/skills/", ".claude/settings.json",
+             ".claude/settings.local.json", "tools/piano.py")
+ 
+ 
