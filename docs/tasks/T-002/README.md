@@ -154,3 +154,19 @@ Cosa serve per soddisfare il criterio del WSDL:
 ## Decisione di Davide (10/12/2026)
 
 SOAP resta il protocollo prioritario del progetto, esposto da un **software intermedio** (MES, DNC o software del costruttore della macchina) e non dal controllo. Il WSDL va chiesto al fornitore di quel software. Serve sapere quale prodotto è, la versione e su quale PC gira.
+
+## Requisito di Davide (10/12/2026): compatibilità con molti modelli
+
+L'applicazione deve funzionare su sistemi diversi ed essere compatibile con il maggior numero possibile di modelli di CNC. Il "CNC aziendale" delle domande aperte diventa quindi un **primo bersaglio**, non l'unico.
+
+Copertura dei protocolli sulle 14 famiglie del database (tra parentesi la confidenza):
+
+| Protocollo | Famiglie | Quali |
+| --- | --- | --- |
+| OPC UA | 9 | Siemens 840D sl/828D (A), Siemens ONE (B), HEIDENHAIN (A), NUM (A), Fidia (B), FANUC (D), Fagor (D), Mitsubishi (D), Okuma (D) |
+| MTConnect | 7 | FANUC (A), NUM (A), Mitsubishi (A), Mazak (B), Okuma (B), Fagor (C), Haas (C) |
+| OPC UA o MTConnect | 11 | tutte tranne OSAI, ECS, D.Electron (interfacce non documentate) |
+| Protocolli proprietari | 1 ciascuno | FOCAS2, S7, HEIDENHAIN DNC/LSV2, EZSocket, THINC, Mazak Fusion, Haas MDC |
+| SOAP nativo | 0 | solo tramite software intermedio |
+
+Conseguenze da portare in T-011 (ADR) e T-102 (interfaccia plugin): architettura a plugin per protocollo, profili macchina per famiglia, modello dati comune indipendente dal protocollo. Se il software sarà venduto ad altre aziende, in T-004 si applica il Cyber Resilience Act.
