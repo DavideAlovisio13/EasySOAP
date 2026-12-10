@@ -150,3 +150,7 @@ Cosa serve per soddisfare il criterio del WSDL:
 - Fonte unica: `data/cnc_controls_db.json`. Il db non è stato modificato. Le fonti web non sono state riconsultate: i dati riportati sono quelli del db con la loro confidenza.
 - Le frasi "Valutazione (architetto)" e le voci marcate **ipotesi** sono interpretazioni dell'architetto, non dati del db.
 - Nessun accesso a macchine o reti reali.
+
+## Decisione di Davide (10/12/2026)
+
+SOAP resta il protocollo prioritario del progetto, esposto da un **software intermedio** (MES, DNC o software del costruttore della macchina) e non dal controllo. Il WSDL va chiesto al fornitore di quel software. Serve sapere quale prodotto è, la versione e su quale PC gira.
