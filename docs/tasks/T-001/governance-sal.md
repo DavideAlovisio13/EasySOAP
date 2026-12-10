@@ -53,7 +53,7 @@ Canale scritto: il thread di progetto in Claude per il lavoro degli agenti; e-ma
 2. Il PM aggiorna **solo** Responsabile, Stato, % avanzamento, Inizio effettivo, Fine effettiva, Note e le nuove righe del Registro SAL, usando `tools/piano.py`. Se lo script non può scrivere (service account non configurata), il PM indica a Davide le celle esatte e Davide le compila a mano.
 3. Stime, persone, dipendenze, date pianificate, milestone, rischi e parametri li cambia solo Davide.
 4. Stati: `Da iniziare` → `In corso` (solo con dipendenze completate) → `In revisione` → `Completata`. `Bloccata` con causa e azione per sbloccare nella nota.
-5. `Completata` richiede la verifica di un agente diverso dal responsabile; per le 20 task con azione umana serve anche la conferma di Davide ("Davide, data") nella nota.
+5. `Completata` richiede la verifica di un agente diverso dal responsabile; per le 20 task con azione umana serve anche la conferma di Davide ("Davide, data") nella nota. Decisione del 10/12/2026: i messaggi di Davide valgono come approvazione umana, anche dove il piano cita IT/OT o Produzione. L'approvazione non sostituisce i dati reali (risposte, WSDL, censimento, prove in cella), che vanno comunque forniti.
 6. La % resta al massimo 90 finché la verifica non è chiusa.
 7. Ogni nota cita l'evidenza (percorso nel repository o link alla PR).
 8. Il Registro SAL si aggiorna una volta a settimana copiando i valori, non le formule, del foglio Monitoraggio.

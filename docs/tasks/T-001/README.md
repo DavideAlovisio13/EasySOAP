@@ -4,7 +4,7 @@
 | --- | --- |
 | Fase / Epic | F0 · Predisposizione IT/OT / Governance |
 | Responsabile | `pm-orchestratore` |
-| Stato proposto | In revisione (90%): manca l'approvazione umana |
+| Stato | Completata il 10/12/2026: verificata da `qa-tester`, conferma umana "Davide, 10/12/2026" |
 | Criteri di accettazione | RACI approvato da Produzione e IT/OT; calendario SAL condiviso; responsabili assegnati alle task di F0. |
 
 ## Deliverable
@@ -47,3 +47,7 @@ Da fare con `tools/piano.py` (sessione `claude --agent pm-orchestratore` con ser
 ## Verifica
 
 Verifica indipendente di `qa-tester` il 10/12/2026: **verificata**. CSV dei responsabili allineato 15/15 con `assegnazioni.csv`, regole del piano coerenti con CLAUDE.md, calendario controllato. Recepite le due osservazioni: firma congiunta IT e OT su T-005 e T-006, lunedì festivi 2027 nel calendario SAL. I criteri "RACI approvato" e "calendario condiviso" restano aperti solo per le azioni umane elencate sopra.
+
+## Approvazione
+
+Il 10/12/2026 Davide, committente e unico decisore, ha approvato il deliverable anche per conto di Produzione e IT/OT e ha stabilito che i suoi messaggi valgono come approvazione umana per le task del piano. La firma del verbale di kick-off resta consigliata quando i referenti saranno nominati.
