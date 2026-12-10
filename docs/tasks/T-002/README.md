@@ -7,7 +7,7 @@
 | Requisiti | `docs/specifica-tecnica.md`, sezione "Domande aperte" (1–5) |
 | Modulo di partenza | `docs/tasks/T-001/questionario-domande-aperte.md` |
 | Fonte dei dati | `data/cnc_controls_db.json` (schema 1.0, generato il 2026-12-10): 14 famiglie, 34 interfacce |
-| Stato | **Approvato da Davide il 10/12/2026.** Documento risposte approvato; WSDL sintetico di riferimento (`1.0.1-synthetic`) accettato come documentazione equivalente. WSDL reale non disponibile: prerequisito di T-112/T-114 |
+| Stato | **Approvato da Davide il 10/12/2026.** Documento risposte approvato; WSDL sintetico di riferimento accettato come documentazione equivalente (accettato nella `1.0.1-synthetic`; versione corrente `1.0.2-synthetic`, che corregge solo finding di sicurezza). WSDL reale non disponibile: prerequisito di T-112/T-114 |
 
 ## Sintesi
 
@@ -127,16 +127,17 @@ Questa sezione non dipende dal controllo. Nessun dato è noto: sono ipotesi di p
 | Criterio | Stato | Cosa manca |
 | --- | --- | --- |
 | Documento risposte approvato | **Soddisfatto**: approvato da Davide il 10/12/2026 (questo README + 14 schede) | Nulla per T-002. Le risposte per il singolo CNC aziendale si completano quando si identificano CNC e software intermedio, fuori da T-002 |
-| WSDL (o documentazione equivalente) nel repository | **Soddisfatto con documentazione equivalente**: [WSDL sintetico di riferimento](allegati/wsdl-riferimento/README.md) `1.0.1-synthetic`, accettato da Davide il 10/12/2026 | Nulla per T-002. Il WSDL reale resta prerequisito di T-112/T-114 (vedi sotto) |
+| WSDL (o documentazione equivalente) nel repository | **Soddisfatto con documentazione equivalente**: [WSDL sintetico di riferimento](allegati/wsdl-riferimento/README.md), accettato da Davide il 10/12/2026 (nella `1.0.1-synthetic`; versione corrente `1.0.2-synthetic`) | Nulla per T-002. Il WSDL reale resta prerequisito di T-112/T-114 (vedi sotto) |
 
 ### WSDL sintetico di riferimento (documentazione equivalente accettata)
 
-- File: `allegati/wsdl-riferimento/cnc-gateway-riferimento.wsdl` + `.xsd` (versione `1.0.1-synthetic`), 7 esempi, `SHA256SUMS`. Dichiarato **sintetico** in testa ai file, nel namespace (`urn:example:easysoap:synthetic-reference:cnc-gateway:v1`) e negli indirizzi (`https://example.invalid/...`).
+- File: `allegati/wsdl-riferimento/cnc-gateway-riferimento.wsdl` + `.xsd` (versione `1.0.2-synthetic`), 7 esempi, `SHA256SUMS`. Dichiarato **sintetico** in testa ai file, nel namespace (`urn:example:easysoap:synthetic-reference:cnc-gateway:v1`) e negli indirizzi (`https://example.invalid/...`).
 - Contenuto: servizio SOAP 1.2 con binding SOAP 1.1 di ripiego, **sola lettura**: `GetMachineIdentity`, `GetMachineState`, `GetActiveAlarms`, `GetPartCounters`, `GetParameter`. Tipi allineati alle entità `MachineState`, `Alarm`, `Counter`, `Parameter` (e `Program` come riferimento al programma attivo). Policy solo come documentazione, senza credenziali: TLS 1.2+; autenticazione in ordine di preferenza 1) mTLS, 2) WS-Security firma X.509 con timestamp, 3) UsernameToken digest con credenziali dal vault (come la specifica). In produzione l'agente rifiuta il contratto sintetico (namespace `urn:example:easysoap:synthetic-reference` o host `example.invalid`): requisito per T-105/T-111.
 - Sblocca: T-014 (simulatore), T-104 (recupero e verifica WSDL sul simulatore), T-105 (plugin SOAP), parte client di T-106.
 - Non sblocca: la parte server di T-106, né la validazione sul servizio reale.
-- Verifica: `python3 -I docs/tasks/T-002/strumenti/verifica_wsdl_riferimento.py` → `PASS: 0 failure(s)` (inclusi 28 esempi non validi che devono essere rifiutati e 5 casi limite validi), poi `cd docs/tasks/T-002/allegati/wsdl-riferimento && sha256sum -c SHA256SUMS`.
-- Versione `1.0.1-synthetic`: correzioni della verifica di `specialista-sicurezza-ot` e `qa-tester` (limiti sulle cifre, identificativi senza `..`, campi di identità non vuoti, caratteri di controllo/bidi esclusi, ordine di autenticazione, requisiti per il client nel README del WSDL). L'impronta è cambiata rispetto alla `1.0.0`: T-014 deve usare quella attuale.
+- Verifica: `python3 -I docs/tasks/T-002/strumenti/verifica_wsdl_riferimento.py` → `PASS: 0 failure(s)` (inclusi 53 esempi non validi che devono essere rifiutati e 12 casi limite validi), poi `cd docs/tasks/T-002/allegati/wsdl-riferimento && sha256sum -c SHA256SUMS`.
+- Versione `1.0.1-synthetic`: correzioni della verifica di `specialista-sicurezza-ot` e `qa-tester` (limiti sulle cifre, identificativi senza `..`, campi di identità non vuoti, caratteri di controllo/bidi esclusi, ordine di autenticazione, requisiti per il client nel README del WSDL). L'impronta è cambiata rispetto alla `1.0.0`.
+- Versione `1.0.2-synthetic` (corrente): seconda verifica di `specialista-sicurezza-ot` (caratteri bidi e separatori elencati in modo esplicito, tipi `CounterValue`, `IdText`, `LanguageCode`, requisiti per il client 4, 5 e 7 precisati); dettaglio nella cronologia del [README del WSDL](allegati/wsdl-riferimento/README.md). L'impronta è cambiata di nuovo: T-014 deve usare quella della `1.0.2-synthetic`.
 
 **Decisione di Davide (10/12/2026)**: il WSDL sintetico è **accettato** come documentazione equivalente; T-002 e T-003 si chiudono con i documenti di riferimento perché il prodotto è multi-modello. Il WSDL reale resta prerequisito di T-112/T-114. Il rischio che il codice si adatti a nomi inventati è contenuto confinando il contratto nel plugin SOAP e nei profili (vedi README del WSDL, "Cosa NON rappresenta") e con il rifiuto del contratto sintetico in produzione.
 
@@ -148,7 +149,7 @@ Nonostante l'accettazione del WSDL sintetico, il WSDL reale del software interme
 2. **Fornitore del servizio**: consegnare WSDL, XSD importati, documentazione delle operazioni e versione. In alternativa una persona (IT o Manutenzione, non un agente) scarica il `?wsdl` dal servizio reale.
 3. **Davide**: verificare che licenza o NDA consentano di versionare il WSDL nel repository.
 4. **`specialista-sicurezza-ot`**: controllare che i file non contengano credenziali e valutare se gli indirizzi interni degli endpoint vanno oscurati.
-5. **Architetto**: salvare i file senza modificarli in `docs/tasks/T-002/allegati/wsdl/<fornitore>-<prodotto>-<versione>/` con un file `SHA256SUMS`, confrontarli con la mappatura del WSDL di riferimento e segnalare le differenze a T-014, T-105 e T-111. Percorso provvisorio, da allineare all'ADR sulla struttura del repository (T-011).
+5. **Architetto**: salvare i file senza modificarli in `contracts/wsdl/<fornitore>-<prodotto>-<versione>/` con un file `SHA256SUMS` e un `README.md` di provenienza (regole in [ADR 0001](../../adr/0001-struttura-repository-e-convenzioni.md), "Dove vanno i WSDL"), confrontarli con la mappatura del WSDL di riferimento e segnalare le differenze a T-014, T-105 e T-111. Il percorso provvisorio `docs/tasks/T-002/allegati/wsdl/` non si usa più.
 
 ## Domande consolidate per destinatario
 
