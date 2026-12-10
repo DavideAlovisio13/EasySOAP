@@ -1,0 +1,122 @@
+{
+  ".claude/hooks/gerarchia.py": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.9126997,
+    "ast_hash": "e1f43bd63908d073b0e9a7a90ab91b28",
+    "semantic_hash": "e1f43bd63908d073b0e9a7a90ab91b28"
+  },
+  ".claude/settings.json": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.9127061,
+    "ast_hash": "f098795928e02cab16d1a149a47e71d8",
+    "semantic_hash": "f098795928e02cab16d1a149a47e71d8"
+  },
+  "data/build_db.py": {
+    "mtime": 1796915672.9414856,
+    "seen": 1796916008.9127085,
+    "ast_hash": "bd0e140997b1dfd7d2ea9844c5389162",
+    "semantic_hash": "bd0e140997b1dfd7d2ea9844c5389162"
+  },
+  "data/cnc_controls_db.json": {
+    "mtime": 1796915672.9414856,
+    "seen": 1796916008.91271,
+    "ast_hash": "0647940a63e0c9e40e967ddeb5d1e765",
+    "semantic_hash": "0647940a63e0c9e40e967ddeb5d1e765"
+  },
+  "tools/piano.py": {
+    "mtime": 1796915672.9422405,
+    "seen": 1796916008.9127111,
+    "ast_hash": "69b2e53a45eeb48f45df6ddf5f3c2366",
+    "semantic_hash": "69b2e53a45eeb48f45df6ddf5f3c2366"
+  },
+  ".claude/agents/architetto-software.md": {
+    "mtime": 1796915672.9402974,
+    "seen": 1796916008.912712,
+    "ast_hash": "852ef1bf9bfb0b116aad6696fd192d09",
+    "semantic_hash": "852ef1bf9bfb0b116aad6696fd192d09"
+  },
+  ".claude/agents/devops-engineer.md": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.9127135,
+    "ast_hash": "66b4308a171cf79634caaefbc7b920e3",
+    "semantic_hash": "66b4308a171cf79634caaefbc7b920e3"
+  },
+  ".claude/agents/ingegnere-ot-rete.md": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.9127145,
+    "ast_hash": "b89b18fdf40a187981ee7040f09c44e9",
+    "semantic_hash": "b89b18fdf40a187981ee7040f09c44e9"
+  },
+  ".claude/agents/pm-orchestratore.md": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.9127157,
+    "ast_hash": "cc3ac48b1faf8ca2d158ff707960b260",
+    "semantic_hash": "cc3ac48b1faf8ca2d158ff707960b260"
+  },
+  ".claude/agents/qa-tester.md": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.912717,
+    "ast_hash": "e30c586b2717b21f29cb38986df8d0a1",
+    "semantic_hash": "e30c586b2717b21f29cb38986df8d0a1"
+  },
+  ".claude/agents/specialista-sicurezza-ot.md": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.912718,
+    "ast_hash": "be05c90f15e70b8472646bc311994ede",
+    "semantic_hash": "be05c90f15e70b8472646bc311994ede"
+  },
+  ".claude/agents/sviluppatore-backend.md": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.912719,
+    "ast_hash": "196c39f3d5c278cdf2b7a25f0ec3c721",
+    "semantic_hash": "196c39f3d5c278cdf2b7a25f0ec3c721"
+  },
+  ".claude/agents/sviluppatore-desktop.md": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.91272,
+    "ast_hash": "f99a332fefe341f81e810e2a7145ad9b",
+    "semantic_hash": "f99a332fefe341f81e810e2a7145ad9b"
+  },
+  ".claude/agents/sviluppatore-protocolli.md": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.912721,
+    "ast_hash": "7a646449f1e167b9d5fa5f26407ac5db",
+    "semantic_hash": "7a646449f1e167b9d5fa5f26407ac5db"
+  },
+  ".claude/agents/ux-designer.md": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.9127216,
+    "ast_hash": "284aec8ed3cb5be4978d830c2bb4d1b8",
+    "semantic_hash": "284aec8ed3cb5be4978d830c2bb4d1b8"
+  },
+  "CLAUDE.md": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.9127226,
+    "ast_hash": "f722e98917e697c433df7f89caa7212a",
+    "semantic_hash": "f722e98917e697c433df7f89caa7212a"
+  },
+  "README.md": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.9127238,
+    "ast_hash": "5b94cafda29d065f40c04031d8dbcf0c",
+    "semantic_hash": "5b94cafda29d065f40c04031d8dbcf0c"
+  },
+  "data/README.md": {
+    "mtime": 1796915672.9404454,
+    "seen": 1796916008.9127247,
+    "ast_hash": "d422a32ed1894886a9779fd348c0f14a",
+    "semantic_hash": "d422a32ed1894886a9779fd348c0f14a"
+  },
+  "docs/specifica-tecnica.md": {
+    "mtime": 1796915672.9422405,
+    "seen": 1796916008.9127254,
+    "ast_hash": "343d62a5caa92fd11639eb49eec918d0",
+    "semantic_hash": "343d62a5caa92fd11639eb49eec918d0"
+  },
+  "docs/team-agenti.md": {
+    "mtime": 1796915672.9422405,
+    "seen": 1796916008.9127269,
+    "ast_hash": "af76d570c2f8755a9df3aa48acfe1076",
+    "semantic_hash": "af76d570c2f8755a9df3aa48acfe1076"
+  }
+}

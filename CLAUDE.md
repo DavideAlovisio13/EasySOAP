@@ -25,6 +25,9 @@ Fonti di verità, in quest'ordine:
 | `data/` | database dei controlli CNC |
 | `docs/tasks/<ID>/` | deliverable di ogni task (es. `docs/tasks/T-011/`) |
 | `docs/adr/` | decisioni di architettura |
+| `graphify-out/` | grafo della conoscenza del repository (graphify): `graph.json`, `GRAPH_REPORT.md`, `graph.html` |
+| `.claude/skills/graphify/` | skill graphify per Claude Code (`/graphify`) |
+| `docs/graphify/` | guida all'uso di graphify e patch delle modifiche manuali |
 
 ## Regola di gerarchia
 
@@ -46,3 +49,20 @@ Una sessione normale (senza `--agent`) può lavorare sul codice e usare gli agen
 - **Mai committare credenziali**: chiavi service account Google, `.env`, chiavi private, certificati. Sono in `.gitignore`; le variabili locali vanno in `.claude/settings.local.json`.
 - Sicurezza nel codice: parser XML con DTD ed entità esterne disabilitate, TLS 1.2+, nessuna credenziale mostrata all'operatore o scritta nei log, nessun "continua comunque" su certificati non validi.
 - Testi rivolti all'operatore: italiano semplice, senza gergo di rete, ogni errore con causa e azione.
+
+## Mappa del progetto (graphify)
+
+`graphify-out/` contiene un grafo della conoscenza costruito con [graphify](https://github.com/Graphify-Labs/graphify) su documenti, prompt degli agenti e codice. Guida completa in `docs/graphify/README.md`.
+
+- **È una mappa, non una fonte di verità.** Requisiti, criteri di accettazione, stati e dati si citano sempre dalle fonti elencate sopra, mai dal grafo.
+- Prima di cercare con grep o aprire file per una domanda sul progetto, se `graphify-out/graph.json` esiste interroga il grafo e poi leggi solo i file e le righe che indica:
+  - `graphify query "<domanda>"` per capire come un tema attraversa specifica, agenti e codice;
+  - `graphify explain "<concetto>"` per un nodo e i suoi collegamenti;
+  - `graphify path "<A>" "<B>"` per il legame tra due elementi;
+  - `graphify affected "<elemento>"` per sapere cosa tocca una modifica;
+  - per il codice: `graphify def NOME`, `graphify callers NOME`, `graphify outline FILE`.
+- Chi non ha la shell (es. `ux-designer`) legge `graphify-out/GRAPH_REPORT.md`.
+- **Chi aggiorna il grafo**: solo il `pm-orchestratore`, a fine ciclo, con `graphify update .` (solo codice, senza LLM e senza costi). Gli specialisti non modificano `graphify-out/`, per evitare scritture concorrenti.
+- Quando cambiano i documenti (`docs/`, `data/README.md`, `.claude/agents/`), l'estrazione semantica va rifatta con `/graphify . --update` da una sessione normale (servono subagenti generici, che il PM non può avviare). Il PM lo segnala a Davide nel rapporto di fine ciclo.
+- `graph.json` viene riscritto per intero a ogni ricostruzione: un diff grande in una PR è normale.
+- La skill in `.claude/skills/graphify/` si aggiorna solo a mano, come gli altri file del team.

@@ -14,6 +14,7 @@ EasySOAP è un software **zero-touch** che permette a un operatore di reparto, s
 | Piano di implementazione (70 task, fasi F0–F3, milestone, rischi, SAL) | [Google Sheet](https://docs.google.com/spreadsheets/d/1TffLlzoVMGgbMc77x7g7jFibDM9ga76jO2YLtJlkmqw/edit) |
 | Team di agenti Claude Code | [docs/team-agenti.md](docs/team-agenti.md) |
 | Database dei controlli CNC | [data/README.md](data/README.md) |
+| Grafo della conoscenza del repository (graphify) | [docs/graphify/README.md](docs/graphify/README.md), rapporto in [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) |
 
 ## Struttura del repository
 
@@ -29,6 +30,7 @@ EasySOAP è un software **zero-touch** che permette a un operatore di reparto, s
 ├── tools/
 │   └── piano.py               lettura/aggiornamento del piano (Google Sheet o copia .xlsx)
 ├── data/                      database dei controlli CNC (JSON, CSV, XLSX + generatore)
+├── graphify-out/              grafo della conoscenza (graph.json, GRAPH_REPORT.md, graph.html)
 └── docs/
     ├── specifica-tecnica.md
     ├── team-agenti.md

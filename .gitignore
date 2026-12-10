@@ -46,3 +46,13 @@ piano*.xlsx
 Thumbs.db
 .vscode/
 .idea/
+
+# --- graphify: si versionano grafo, rapporto, manifest e cache semantica ---
+graphify-out/.graphify_*
+!graphify-out/.graphify_labels.json
+graphify-out/cost.json
+graphify-out/cache/ast/
+graphify-out/cache/stat-index.json
+graphify-out/.needs_update
+.claude/settings.json.graphify-bak
+graphify-out/cache/last_query_stamp
