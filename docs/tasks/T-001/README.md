@@ -15,6 +15,8 @@
 | [responsabili-F0.csv](responsabili-F0.csv) | Agente responsabile, supporto, approvatore umano e azione umana per T-001…T-015 |
 | [governance-sal.md](governance-sal.md) | Cadenza e agenda del SAL, calendario F0, canale di escalation, regole di aggiornamento del piano |
 | [kickoff.md](kickoff.md) | Agenda del kick-off e verbale da compilare con le firme di approvazione della RACI |
+| [questionario-domande-aperte.md](questionario-domande-aperte.md) | Allegato: modulo per le domande aperte 1–5, in vista di T-002 |
+| [scheda-censimento-cnc.md](scheda-censimento-cnc.md), [.csv](scheda-censimento-cnc.csv) | Allegato: scheda di censimento CNC collegata al database controlli, in vista di T-003 |
 
 ## Stato dei criteri
 

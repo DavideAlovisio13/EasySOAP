@@ -1,0 +1,2 @@
+id_macchina;reparto;cella;costruttore_macchina;modello_macchina;matricola;control_id_db;marca_controllo;modello_controllo;versione_firmware;opzioni_software_abilitate;protocolli_disponibili;porta_ethernet;vlan;ip;assegnazione_ip;porta_seriale_rs232;convertitore_seriale_ethernet;pc_bordo_macchina;note;censito_da;data_censimento
+ESEMPIO-01;Reparto pilota;Cella 1;<costruttore>;<modello>;<matricola>;fanuc-0i-30i;FANUC;0i-F Plus;<versione>;Embedded Ethernet, FOCAS2;FOCAS2;Sì;<vlan>;<ip>;Statico;No;No;No;Riga di esempio: cancellare;<nome>;<AAAA-MM-GG>

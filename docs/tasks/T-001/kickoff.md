@@ -11,6 +11,8 @@ Davide (committente), Produzione (capo reparto pilota), IT, OT, Sicurezza, Manut
 - [raci.md](raci.md) – matrice RACI
 - [responsabili-F0.csv](responsabili-F0.csv) – responsabili delle task di F0
 - [governance-sal.md](governance-sal.md) – SAL, escalation, regole del piano
+- [questionario-domande-aperte.md](questionario-domande-aperte.md) – domande aperte 1–5, da compilare (prepara T-002)
+- [scheda-censimento-cnc.md](scheda-censimento-cnc.md) e [scheda-censimento-cnc.csv](scheda-censimento-cnc.csv) – censimento CNC del reparto pilota (prepara T-003)
 - Specifica tecnica (`docs/specifica-tecnica.md`) e link al piano
 
 ## Agenda
