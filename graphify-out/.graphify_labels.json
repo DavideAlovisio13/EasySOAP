@@ -1,1 +1,6 @@
-{"0": "Protocolli, rete e database CNC", "1": "Orchestrazione PM e verifica", "2": "Piano: CLI e backend Google Sheet", "3": "Sicurezza OT, backend e DevOps", "4": "Hook di gerarchia del team", "5": "Wizard operatore e UX", "6": "Generatore database CNC", "7": "Piano: backend Excel locale", "8": "Roadmap e gate"}
+{
+  "1": "Orchestrazione PM e verifica",
+  "3": "Sicurezza OT, backend e DevOps",
+  "5": "Wizard operatore e UX",
+  "8": "Roadmap e gate"
+}

@@ -1,122 +1,398 @@
 {
   ".claude/hooks/gerarchia.py": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.9126997,
+    "mtime": 1796907769.5885,
+    "seen": 1796918537.3200037,
     "ast_hash": "e1f43bd63908d073b0e9a7a90ab91b28",
     "semantic_hash": "e1f43bd63908d073b0e9a7a90ab91b28"
   },
   ".claude/settings.json": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.9127061,
+    "mtime": 1796907769.5885,
+    "seen": 1796918537.320009,
     "ast_hash": "f098795928e02cab16d1a149a47e71d8",
     "semantic_hash": "f098795928e02cab16d1a149a47e71d8"
   },
   "data/build_db.py": {
-    "mtime": 1796915672.9414856,
-    "seen": 1796916008.9127085,
+    "mtime": 1796907769.589265,
+    "seen": 1796918537.3200119,
     "ast_hash": "bd0e140997b1dfd7d2ea9844c5389162",
     "semantic_hash": "bd0e140997b1dfd7d2ea9844c5389162"
   },
   "data/cnc_controls_db.json": {
-    "mtime": 1796915672.9414856,
-    "seen": 1796916008.91271,
+    "mtime": 1796907769.589265,
+    "seen": 1796918537.3200135,
     "ast_hash": "0647940a63e0c9e40e967ddeb5d1e765",
     "semantic_hash": "0647940a63e0c9e40e967ddeb5d1e765"
   },
   "tools/piano.py": {
-    "mtime": 1796915672.9422405,
-    "seen": 1796916008.9127111,
+    "mtime": 1796907769.5898438,
+    "seen": 1796918537.3200202,
     "ast_hash": "69b2e53a45eeb48f45df6ddf5f3c2366",
     "semantic_hash": "69b2e53a45eeb48f45df6ddf5f3c2366"
   },
   ".claude/agents/architetto-software.md": {
-    "mtime": 1796915672.9402974,
-    "seen": 1796916008.912712,
+    "mtime": 1796907769.5883825,
+    "seen": 1796918537.3200212,
     "ast_hash": "852ef1bf9bfb0b116aad6696fd192d09",
     "semantic_hash": "852ef1bf9bfb0b116aad6696fd192d09"
   },
   ".claude/agents/devops-engineer.md": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.9127135,
+    "mtime": 1796907769.5885,
+    "seen": 1796918537.3200226,
     "ast_hash": "66b4308a171cf79634caaefbc7b920e3",
     "semantic_hash": "66b4308a171cf79634caaefbc7b920e3"
   },
   ".claude/agents/ingegnere-ot-rete.md": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.9127145,
+    "mtime": 1796907769.5885,
+    "seen": 1796918537.3200233,
     "ast_hash": "b89b18fdf40a187981ee7040f09c44e9",
     "semantic_hash": "b89b18fdf40a187981ee7040f09c44e9"
   },
   ".claude/agents/pm-orchestratore.md": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.9127157,
+    "mtime": 1796907769.5885,
+    "seen": 1796918537.3200243,
     "ast_hash": "cc3ac48b1faf8ca2d158ff707960b260",
     "semantic_hash": "cc3ac48b1faf8ca2d158ff707960b260"
   },
   ".claude/agents/qa-tester.md": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.912717,
+    "mtime": 1796907769.5885,
+    "seen": 1796918537.320026,
     "ast_hash": "e30c586b2717b21f29cb38986df8d0a1",
     "semantic_hash": "e30c586b2717b21f29cb38986df8d0a1"
   },
   ".claude/agents/specialista-sicurezza-ot.md": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.912718,
+    "mtime": 1796907769.5885,
+    "seen": 1796918537.3200266,
     "ast_hash": "be05c90f15e70b8472646bc311994ede",
     "semantic_hash": "be05c90f15e70b8472646bc311994ede"
   },
   ".claude/agents/sviluppatore-backend.md": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.912719,
+    "mtime": 1796907769.5885,
+    "seen": 1796918537.3200278,
     "ast_hash": "196c39f3d5c278cdf2b7a25f0ec3c721",
     "semantic_hash": "196c39f3d5c278cdf2b7a25f0ec3c721"
   },
   ".claude/agents/sviluppatore-desktop.md": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.91272,
+    "mtime": 1796907769.5885,
+    "seen": 1796918537.3200293,
     "ast_hash": "f99a332fefe341f81e810e2a7145ad9b",
     "semantic_hash": "f99a332fefe341f81e810e2a7145ad9b"
   },
   ".claude/agents/sviluppatore-protocolli.md": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.912721,
+    "mtime": 1796907769.5885,
+    "seen": 1796918537.32003,
     "ast_hash": "7a646449f1e167b9d5fa5f26407ac5db",
     "semantic_hash": "7a646449f1e167b9d5fa5f26407ac5db"
   },
   ".claude/agents/ux-designer.md": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.9127216,
+    "mtime": 1796907769.5885,
+    "seen": 1796918537.320031,
     "ast_hash": "284aec8ed3cb5be4978d830c2bb4d1b8",
     "semantic_hash": "284aec8ed3cb5be4978d830c2bb4d1b8"
   },
   "CLAUDE.md": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.9127226,
-    "ast_hash": "f722e98917e697c433df7f89caa7212a",
-    "semantic_hash": "f722e98917e697c433df7f89caa7212a"
+    "mtime": 1796916904.735354,
+    "seen": 1796918537.3200316,
+    "ast_hash": "d040109a6ebc011c230f131ce6be541a",
+    "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.9127238,
-    "ast_hash": "5b94cafda29d065f40c04031d8dbcf0c",
-    "semantic_hash": "5b94cafda29d065f40c04031d8dbcf0c"
+    "mtime": 1796916904.735354,
+    "seen": 1796918537.3200328,
+    "ast_hash": "a33d5c77ab3e0b8f0d329eaf14d36918",
+    "semantic_hash": ""
   },
   "data/README.md": {
-    "mtime": 1796915672.9404454,
-    "seen": 1796916008.9127247,
+    "mtime": 1796907769.5885,
+    "seen": 1796918537.320034,
     "ast_hash": "d422a32ed1894886a9779fd348c0f14a",
     "semantic_hash": "d422a32ed1894886a9779fd348c0f14a"
   },
   "docs/specifica-tecnica.md": {
-    "mtime": 1796915672.9422405,
-    "seen": 1796916008.9127254,
+    "mtime": 1796907769.5898438,
+    "seen": 1796918537.320068,
     "ast_hash": "343d62a5caa92fd11639eb49eec918d0",
     "semantic_hash": "343d62a5caa92fd11639eb49eec918d0"
   },
   "docs/team-agenti.md": {
-    "mtime": 1796915672.9422405,
-    "seen": 1796916008.9127269,
+    "mtime": 1796907769.5898438,
+    "seen": 1796918537.3201,
     "ast_hash": "af76d570c2f8755a9df3aa48acfe1076",
     "semantic_hash": "af76d570c2f8755a9df3aa48acfe1076"
+  },
+  "docs/tasks/T-002/strumenti/genera_schede.py": {
+    "mtime": 1796912205.36756,
+    "seen": 1796918537.3200157,
+    "ast_hash": "ca4a528bd453d2dfeb6c8d1d02a289a9",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/strumenti/verifica_wsdl_riferimento.py": {
+    "mtime": 1796915639.1066031,
+    "seen": 1796918537.320017,
+    "ast_hash": "3b457a2a8f052976a774e198b5dc47a5",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-005/strumenti/verifica_t005.py": {
+    "mtime": 1796918470.247529,
+    "seen": 1796918537.3200188,
+    "ast_hash": "c2ed968d5fa894254e9b2d7b4932d3b5",
+    "semantic_hash": ""
+  },
+  "docs/adr/0001-struttura-repository-e-convenzioni.md": {
+    "mtime": 1796918043.231431,
+    "seen": 1796918537.3200347,
+    "ast_hash": "a93385b30f68c5ef0d4f24f9cad145b6",
+    "semantic_hash": ""
+  },
+  "docs/adr/0002-stack-del-wizard.md": {
+    "mtime": 1796917341.5701761,
+    "seen": 1796918537.3200357,
+    "ast_hash": "f86b263ec0024653e21412f3c57ac504",
+    "semantic_hash": ""
+  },
+  "docs/adr/0003-stack-agente-e-piattaforme.md": {
+    "mtime": 1796918290.8603299,
+    "seen": 1796918537.3200364,
+    "ast_hash": "051fe0b95bf31233575e28451d6784c8",
+    "semantic_hash": ""
+  },
+  "docs/adr/0004-architettura-plugin-e-modello-dati.md": {
+    "mtime": 1796918202.9413116,
+    "seen": 1796918537.3200371,
+    "ast_hash": "fead4da009e765ef40d6b11328a7f9c5",
+    "semantic_hash": ""
+  },
+  "docs/adr/0005-formato-e-firma-profili-macchina.md": {
+    "mtime": 1796918119.125384,
+    "seen": 1796918537.3200378,
+    "ast_hash": "2f9519ecbebd0e1c93c436c0cf546b71",
+    "semantic_hash": ""
+  },
+  "docs/adr/0006-stack-soap-client.md": {
+    "mtime": 1796918163.1074324,
+    "seen": 1796918537.3200388,
+    "ast_hash": "3cdebe90ef64481011ccd8c80a0a1be5",
+    "semantic_hash": ""
+  },
+  "docs/adr/0007-stack-opcua-e-mtconnect.md": {
+    "mtime": 1796918202.9408545,
+    "seen": 1796918537.3200397,
+    "ast_hash": "0030f405b293347d4a88d4be3b53e33c",
+    "semantic_hash": ""
+  },
+  "docs/adr/0008-database-del-catalogo.md": {
+    "mtime": 1796918202.9422262,
+    "seen": 1796918537.3200405,
+    "ast_hash": "f1f8655cd98165cd84b7b56b5bce7812",
+    "semantic_hash": ""
+  },
+  "docs/adr/0009-modalita-api-locale.md": {
+    "mtime": 1796918223.7170851,
+    "seen": 1796918537.3200412,
+    "ast_hash": "68349d5c04223c955bc3eaaa18fcb2d9",
+    "semantic_hash": ""
+  },
+  "docs/adr/README.md": {
+    "mtime": 1796917577.5621846,
+    "seen": 1796918537.320042,
+    "ast_hash": "06f73fee85b4b2ed426673dccb8572e0",
+    "semantic_hash": ""
+  },
+  "docs/decisioni/2026-12-10-fase0-giro4.md": {
+    "mtime": 1796918535.3331037,
+    "seen": 1796918537.3200428,
+    "ast_hash": "d7db0a6e2aa671d7a3fe6751c8ea8f38",
+    "semantic_hash": ""
+  },
+  "docs/graphify/README.md": {
+    "mtime": 1796916904.735354,
+    "seen": 1796918537.3200655,
+    "ast_hash": "d39e36d0d262e23d022de6ebc455d123",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-001/README.md": {
+    "mtime": 1796911695.9007192,
+    "seen": 1796918537.3200693,
+    "ast_hash": "b934e985e7f151b9bad8c12cb96a4862",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-001/governance-sal.md": {
+    "mtime": 1796911695.9014337,
+    "seen": 1796918537.320071,
+    "ast_hash": "57654a285bf7c46fb651918c2b940581",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-001/kickoff.md": {
+    "mtime": 1796908996.591912,
+    "seen": 1796918537.3200717,
+    "ast_hash": "fbb7f670d8ce31b97f573db37ae864d5",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-001/questionario-domande-aperte.md": {
+    "mtime": 1796908996.5635717,
+    "seen": 1796918537.3200724,
+    "ast_hash": "2a02c77b390141d52fd82d579814c458",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-001/raci.md": {
+    "mtime": 1796907957.982262,
+    "seen": 1796918537.3200738,
+    "ast_hash": "8a757f22ca258f426a7032f92ce9530b",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-001/scheda-censimento-cnc.md": {
+    "mtime": 1796908996.5705144,
+    "seen": 1796918537.3200746,
+    "ast_hash": "edd3cfb4ca19b96fa0810e5a4cf58ccc",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/README.md": {
+    "mtime": 1796918034.4722161,
+    "seen": 1796918537.3200753,
+    "ast_hash": "d642cdd244298476fb0b24b06189e693",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/allegati/wsdl-riferimento/README.md": {
+    "mtime": 1796915678.9601555,
+    "seen": 1796918537.320076,
+    "ast_hash": "b48466afb73068e38dce8ad899c5d8bf",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/delectron.md": {
+    "mtime": 1796912205.4042306,
+    "seen": 1796918537.3200788,
+    "ast_hash": "6c49ce647c3e14342f1c788947ea7569",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/ecs.md": {
+    "mtime": 1796912205.4040759,
+    "seen": 1796918537.3200796,
+    "ast_hash": "d94106f086b8fb3f4b965e7802d68ba6",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/fagor-8065.md": {
+    "mtime": 1796912205.4022598,
+    "seen": 1796918537.320081,
+    "ast_hash": "5fff35c87efc94694d6e6331fefc34db",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/fanuc-0i-30i.md": {
+    "mtime": 1796912205.4013855,
+    "seen": 1796918537.320082,
+    "ast_hash": "3659f9ed40df6d59dc7b253e3aabba7d",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/fidia.md": {
+    "mtime": 1796912205.4039018,
+    "seen": 1796918537.3200827,
+    "ast_hash": "db1f21d244251be1641b571961d6269b",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/haas-ngc.md": {
+    "mtime": 1796912205.4027734,
+    "seen": 1796918537.3200834,
+    "ast_hash": "a94ada42212cc97b20bc204b211e36dc",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/heidenhain-tnc.md": {
+    "mtime": 1796912205.4020796,
+    "seen": 1796918537.3200843,
+    "ast_hash": "45d37961797f923ae1f378e0520c5894",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/mazak-mazatrol.md": {
+    "mtime": 1796912205.4029455,
+    "seen": 1796918537.3200853,
+    "ast_hash": "eb4bce2ffd2cd1b3e69fa2a093326509",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/mitsubishi-m8.md": {
+    "mtime": 1796912205.4025962,
+    "seen": 1796918537.3200862,
+    "ast_hash": "0597bcb4a2f4b8188cd63e703c767f2c",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/num-flexium.md": {
+    "mtime": 1796912205.402424,
+    "seen": 1796918537.320087,
+    "ast_hash": "638bf90bbc9889a029a3ce81d28460a9",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/okuma-osp.md": {
+    "mtime": 1796912205.4032836,
+    "seen": 1796918537.320088,
+    "ast_hash": "5eb012f25ebf18cfdeafa197d1856e60",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/osai.md": {
+    "mtime": 1796912205.4036896,
+    "seen": 1796918537.3200889,
+    "ast_hash": "af30f55de765a4b41f014f2d79c039ef",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/siemens-840dsl-828d.md": {
+    "mtime": 1796912205.4016595,
+    "seen": 1796918537.3200898,
+    "ast_hash": "f1f9a8b8071bad96410893b437d0eab3",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-002/schede/siemens-one.md": {
+    "mtime": 1796912205.4018447,
+    "seen": 1796918537.3200908,
+    "ast_hash": "3296ef6db1ac476e59016d697aa1f873",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-003/README.md": {
+    "mtime": 1796915790.4390903,
+    "seen": 1796918537.3200917,
+    "ast_hash": "0b930b92cd24efa671e9b9a780430cf4",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-004/README.md": {
+    "mtime": 1796917926.7564743,
+    "seen": 1796918537.320093,
+    "ast_hash": "aa9e8b73a09bf7dbca9269b6527e68fa",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-004/analisi-sicurezza.md": {
+    "mtime": 1796917490.9621813,
+    "seen": 1796918537.3200936,
+    "ast_hash": "0bf11283bd933672fa16caabc4a8b9ae",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-005/README.md": {
+    "mtime": 1796918483.6758752,
+    "seen": 1796918537.3200943,
+    "ast_hash": "549e54a71412ff8caf377437bc523c4d",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-005/diagramma-zone-conduit.md": {
+    "mtime": 1796918416.2927628,
+    "seen": 1796918537.3200953,
+    "ast_hash": "bb0ecfbe8a73bda64e395d8e026691ef",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-005/regole-protocollo.md": {
+    "mtime": 1796918398.3862107,
+    "seen": 1796918537.320096,
+    "ast_hash": "9ba0012061818f97e306f7419c816fc7",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-005/sl-t-zone-conduit.md": {
+    "mtime": 1796918416.2919912,
+    "seen": 1796918537.3200967,
+    "ast_hash": "9540270751aa7730f8b8c6dd430b451b",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-005/zone-sensibili.md": {
+    "mtime": 1796917412.7501786,
+    "seen": 1796918537.3200977,
+    "ast_hash": "6a9e8d213f5d4d8392637b16ab73adb9",
+    "semantic_hash": ""
+  },
+  "docs/tasks/T-011/README.md": {
+    "mtime": 1796918280.0909905,
+    "seen": 1796918537.3200986,
+    "ast_hash": "7ed9505db7b4224db039dcf986946ff4",
+    "semantic_hash": ""
   }
 }
