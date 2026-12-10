@@ -1,0 +1,30 @@
+{
+  "agent": "pm-orchestratore",
+  "env": {
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python tools/piano.py:*)",
+      "Bash(python3 tools/piano.py:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(**/sa.json)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task|Bash|Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/gerarchia.py\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

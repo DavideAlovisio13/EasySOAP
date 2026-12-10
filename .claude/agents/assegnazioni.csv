@@ -1,0 +1,71 @@
+ID,Fase,Titolo,Ruolo suggerito,Agente responsabile,Agenti di supporto,Richiede azione umana
+T-001,F0 · Predisposizione IT/OT,"Kick-off, RACI e cadenza SAL",PM,pm-orchestratore,,Approvazione RACI da Produzione e IT/OT
+T-002,F0 · Predisposizione IT/OT,Risposte alle domande aperte 1–5,Architetto,architetto-software,,Risposte e WSDL forniti da Davide/costruttore CNC
+T-003,F0 · Predisposizione IT/OT,Inventario CNC del perimetro,OT,ingegnere-ot-rete,,Censimento fisico delle macchine in reparto
+T-004,F0 · Predisposizione IT/OT,Requisiti di conformità e destinazione d'uso,PM + Sicurezza,pm-orchestratore,specialista-sicurezza-ot,Decisione uso interno/prodotto
+T-005,F0 · Predisposizione IT/OT,Valutazione del rischio IEC 62443-3-2 (zone e conduit),Sicurezza + OT,specialista-sicurezza-ot,ingegnere-ot-rete,Approvazione IT/OT di zone e SL-T
+T-006,F0 · Predisposizione IT/OT,Progetto rete di cella e regole firewall,OT / Rete,ingegnere-ot-rete,,Configurazione reale di switch/firewall da parte di IT/OT
+T-007,F0 · Predisposizione IT/OT,Selezione hardware gateway di cella,Architetto + OT,architetto-software,ingegnere-ot-rete,Acquisto hardware
+T-008,F0 · Predisposizione IT/OT,PKI OT: CA radice offline e CA intermedia,Sicurezza,specialista-sicurezza-ot,,Cerimonia CA radice offline (persone fisiche)
+T-009,F0 · Predisposizione IT/OT,Servizio di enrollment EST (RFC 7030),Sicurezza + Backend,specialista-sicurezza-ot,sviluppatore-backend,
+T-010,F0 · Predisposizione IT/OT,Vault delle credenziali applicative,Sicurezza,specialista-sicurezza-ot,,
+T-011,F0 · Predisposizione IT/OT,Decisioni architetturali (ADR),Architetto,architetto-software,,
+T-012,F0 · Predisposizione IT/OT,"Repository, CI/CD, firma codice, SBOM",DevOps,devops-engineer,,
+T-013,F0 · Predisposizione IT/OT,Processo di sviluppo sicuro (IEC 62443-4-1),Sicurezza,specialista-sicurezza-ot,,
+T-014,F0 · Predisposizione IT/OT,Banco di prova e simulatori,Dev + QA,sviluppatore-protocolli,qa-tester,
+T-015,F0 · Predisposizione IT/OT,Gate G1 – IT/OT approva l'architettura,PM,pm-orchestratore,,Gate G1: verbale firmato IT/OT
+T-101,F1 · Prototipo SOAP,Scheletro agente (servizio Windows),Backend,sviluppatore-backend,,
+T-102,F1 · Prototipo SOAP,Interfaccia plugin e modello dati comune,Architetto + Backend,architetto-software,sviluppatore-backend,
+T-103,F1 · Prototipo SOAP,Certificato dell'agente via EST e TPM,Backend,sviluppatore-backend,,
+T-104,F1 · Prototipo SOAP,Recupero e verifica del contratto WSDL,Dev protocolli,sviluppatore-protocolli,,
+T-105,F1 · Prototipo SOAP,Binding e client SOAP,Dev protocolli,sviluppatore-protocolli,,
+T-106,F1 · Prototipo SOAP,Spike sicurezza SOAP (CNC e stack client),Architetto,architetto-software,,
+T-107,F1 · Prototipo SOAP,Autenticazione SOAP,Dev protocolli,sviluppatore-protocolli,,
+T-108,F1 · Prototipo SOAP,Hardening del parser XML,Dev protocolli,sviluppatore-protocolli,,
+T-109,F1 · Prototipo SOAP,Mappatura SOAP → modello dati comune,Dev protocolli,sviluppatore-protocolli,,
+T-110,F1 · Prototipo SOAP,Test di funzionamento leggibile,Dev protocolli,sviluppatore-protocolli,,
+T-111,F1 · Prototipo SOAP,Schema del profilo macchina v1,Architetto,architetto-software,,
+T-112,F1 · Prototipo SOAP,Profilo del CNC aziendale,Dev protocolli,sviluppatore-protocolli,,
+T-113,F1 · Prototipo SOAP,API locale per le applicazioni del PC,Backend,sviluppatore-backend,,
+T-114,F1 · Prototipo SOAP,Prova su CNC reale in cella,QA + OT,qa-tester,ingegnere-ot-rete,Prova su CNC reale in cella
+T-115,F1 · Prototipo SOAP,Test di sicurezza del prototipo,Sicurezza,specialista-sicurezza-ot,,
+T-116,F1 · Prototipo SOAP,Gate G2 – il CNC risponde in modo sicuro,PM,pm-orchestratore,,Gate G2: decisione umana
+T-201,F2 · Pilota reparto,Backend del catalogo,Backend,sviluppatore-backend,,
+T-202,F2 · Pilota reparto,Approvazione e revoca IT/OT,Backend,sviluppatore-backend,,
+T-203,F2 · Pilota reparto,Console web IT/OT,Frontend,sviluppatore-desktop,,
+T-204,F2 · Pilota reparto,Consegna credenziali dal vault,Backend + Sicurezza,sviluppatore-backend,specialista-sicurezza-ot,
+T-205,F2 · Pilota reparto,Scoperta da catalogo,Backend,sviluppatore-backend,,
+T-206,F2 · Pilota reparto,Ascolto annunci di servizio,Dev protocolli,sviluppatore-protocolli,,
+T-207,F2 · Pilota reparto,"Vicini di rete (ARP, LLDP, OUI)",Dev protocolli,sviluppatore-protocolli,,
+T-208,F2 · Pilota reparto,Sondaggio mirato e identificazione,Dev protocolli,sviluppatore-protocolli,,
+T-209,F2 · Pilota reparto,Fallback con QR o etichetta,Dev desktop,sviluppatore-desktop,,
+T-210,F2 · Pilota reparto,Regole di sicurezza della scoperta,Backend,sviluppatore-backend,,
+T-211,F2 · Pilota reparto,UX: wireframe e test con operatori,UX,ux-designer,,Test con operatori reali
+T-212,F2 · Pilota reparto,Schermata Benvenuto e verifiche di fondo,Dev desktop,sviluppatore-desktop,,
+T-213,F2 · Pilota reparto,Schermata Scegli la macchina,Dev desktop,sviluppatore-desktop,,
+T-214,F2 · Pilota reparto,Schermata Cosa vuoi fare,Dev desktop,sviluppatore-desktop,,
+T-215,F2 · Pilota reparto,Conferma di presenza fisica,Dev desktop + OT,sviluppatore-desktop,ingegnere-ot-rete,Prova conferma sul pannello CNC
+T-216,F2 · Pilota reparto,Schermate Collegamento in corso e Fatto,Dev desktop,sviluppatore-desktop,,
+T-217,F2 · Pilota reparto,Messaggi d'errore e Dettagli tecnici,Dev desktop + UX,sviluppatore-desktop,ux-designer,
+T-218,F2 · Pilota reparto,Indicatore di stato e riconnessione,Dev desktop,sviluppatore-desktop,,
+T-219,F2 · Pilota reparto,Immagine del gateway di cella,OT + DevOps,ingegnere-ot-rete,devops-engineer,Installazione fisica gateway
+T-220,F2 · Pilota reparto,Terminazione TLS sul gateway,Dev protocolli,sviluppatore-protocolli,,
+T-221,F2 · Pilota reparto,Installer MSI firmato e distribuzione,DevOps,devops-engineer,,
+T-222,F2 · Pilota reparto,Aggiornamenti automatici con rollback,DevOps,devops-engineer,,
+T-223,F2 · Pilota reparto,Log di audit e invio a SIEM,Backend,sviluppatore-backend,,
+T-224,F2 · Pilota reparto,Pacchetto diagnostico con un clic,Backend,sviluppatore-backend,,
+T-225,F2 · Pilota reparto,Test end-to-end e regressione automatica,QA,qa-tester,,
+T-226,F2 · Pilota reparto,Penetration test indipendente,Sicurezza (esterno),specialista-sicurezza-ot,,Penetration test di un fornitore esterno
+T-227,F2 · Pilota reparto,Formazione e guida rapida,PM + UX,pm-orchestratore,ux-designer,Formazione in aula
+T-228,F2 · Pilota reparto,"Pilota in reparto (3–5 macchine, 4 settimane)",PM + OT,pm-orchestratore,ingegnere-ot-rete,Pilota in reparto
+T-229,F2 · Pilota reparto,Gate G3 – operatori autonomi in meno di 5 minuti,PM,pm-orchestratore,,Gate G3: decisione umana
+T-301,F3 · Estensione e rollout,Plugin OPC UA,Dev protocolli,sviluppatore-protocolli,,
+T-302,F3 · Estensione e rollout,Plugin MTConnect (sola lettura),Dev protocolli,sviluppatore-protocolli,,
+T-303,F3 · Estensione e rollout,Plugin Modbus TCP (sola lettura),Dev protocolli,sviluppatore-protocolli,,
+T-304,F3 · Estensione e rollout,Driver proprietari nel gateway,Dev protocolli,sviluppatore-protocolli,,
+T-305,F3 · Estensione e rollout,Seriale RS-232 tramite convertitore,Dev protocolli + OT,sviluppatore-protocolli,ingegnere-ot-rete,
+T-306,F3 · Estensione e rollout,Libreria profili per le famiglie del parco,Dev protocolli,sviluppatore-protocolli,,
+T-307,F3 · Estensione e rollout,Trasferimento part-program,Dev protocolli,sviluppatore-protocolli,,
+T-308,F3 · Estensione e rollout,Piano di rollout a ondate,PM,pm-orchestratore,,
+T-309,F3 · Estensione e rollout,Rollout per reparti,PM + OT,pm-orchestratore,ingegnere-ot-rete,Rollout fisico per reparti
+T-310,F3 · Estensione e rollout,Passaggio in esercizio e chiusura,PM,pm-orchestratore,,Verbale di chiusura

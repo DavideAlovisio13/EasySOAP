@@ -1,0 +1,48 @@
+# --- Credenziali e segreti: MAI nel repository ---
+# Chiavi delle service account Google e altre credenziali JSON
+sa.json
+*service-account*.json
+*serviceaccount*.json
+*-credentials.json
+credentials*.json
+client_secret*.json
+token*.json
+gcloud/
+.config/
+# Variabili d'ambiente locali
+.env
+.env.*
+!.env.example
+# Chiavi e certificati (la PKI OT vive fuori dal repository)
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.csr
+secrets/
+
+# --- Impostazioni locali di Claude Code (non versionate) ---
+.claude/settings.local.json
+.claude/agent-memory-local/
+CLAUDE.local.md
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Copie di lavoro offline del piano (la fonte di verità è il Google Sheet) ---
+piano*.xlsx
+!data/*.xlsx
+~$*.xlsx
+
+# --- Sistema operativo / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
