@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================================
+  SYNTHETIC REFERENCE WSDL - NOT A REAL PRODUCT
+  WSDL SINTETICO DI RIFERIMENTO - NON E' IL CONTRATTO DI UN PRODOTTO REALE
+  ============================================================================
+  Progetto EasySOAP, task T-002, versione 1.0.2-synthetic. Accettato da
+  Davide il 2026-12-10 come "documentazione equivalente" (prodotto
+  multi-modello); il WSDL reale resta prerequisito di T-112/T-114.
+  Autore: architetto-software, 2026-12-10.
+
+  In produzione l'agente RIFIUTA questo contratto: namespace
+  urn:example:easysoap:synthetic-reference:* o host example.invalid
+  (requisito per T-105/T-111).
+
+  Cosa rappresenta: un servizio SOAP di SOLA LETTURA come quello che un
+  software intermedio (MES, DNC o software del costruttore della macchina)
+  potrebbe esporre per uno o piu' CNC. Serve a sbloccare T-014 (simulatore),
+  T-104, T-105 e la parte client di T-106.
+
+  Cosa NON rappresenta: la sicurezza effettiva del server reale, le sue
+  prestazioni, i nomi reali di operazioni e campi. Va sostituito dal WSDL del
+  fornitore (allegati/wsdl/<fornitore>-<prodotto>-<versione>/).
+
+  Vincoli del documento:
+  - nessuna operazione di scrittura, movimento, avvio/arresto o trasferimento
+    di programmi: solo Get*;
+  - endpoint solo HTTPS, con host segnaposto example.invalid (RFC 2606/6761,
+    non risolvibile): il client non deve mai avere un ripiego su HTTP;
+  - nessuna credenziale, nessun indirizzo interno, nessuna DTD o entita'.
+
+  Policy di sicurezza attesa (documentazione, NON espressa come WS-Policy
+  per non vincolare gli stack client; da confermare in T-106).
+  Trasporto, sempre: TLS 1.2 o 1.3, certificato server emesso dalla PKI OT
+  e verificato dal client; nessun ripiego su HTTP, nessun "continua comunque".
+  Autenticazione, in ordine di preferenza (specifica tecnica, "Flusso SOAP
+  in dettaglio", passo 4):
+  1. mTLS con certificato client X.509 dell'agente emesso dalla PKI OT
+     (chiave non esportabile, TPM dove disponibile);
+  2. se il server non supporta mTLS: WS-Security con firma X.509 di Body
+     e Timestamp (timestamp obbligatorio), dentro TLS;
+  3. solo se il server non supporta ne' 1 ne' 2: WS-Security UsernameToken
+     con PasswordDigest, Nonce e Created, dentro TLS; credenziali dal vault,
+     mai mostrate all'operatore ne' scritte nei log.
+  Account di servizio con permesso di sola lettura sul software intermedio.
+  ============================================================================
+-->
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:tns="urn:example:easysoap:synthetic-reference:cnc-gateway:v1"
+                  name="SyntheticReferenceCncGatewayReadOnly"
+                  targetNamespace="urn:example:easysoap:synthetic-reference:cnc-gateway:v1">
+
+  <wsdl:documentation xml:lang="it">SINTETICO, DI RIFERIMENTO, NON DI UN PRODOTTO REALE. Servizio CNC gateway di sola lettura (EasySOAP T-002, versione 1.0.2-synthetic). Endpoint segnaposto su example.invalid: in produzione l'agente rifiuta questo contratto. Policy: TLS 1.2+; autenticazione in ordine di preferenza 1) mTLS, 2) WS-Security firma X.509 con timestamp, 3) WS-Security UsernameToken digest con credenziali dal vault (vedi commento in testa al file e README.md).</wsdl:documentation>
+
+  <!-- ============================== Tipi ============================== -->
+  <wsdl:types>
+    <xs:schema elementFormDefault="qualified">
+      <xs:import namespace="urn:example:easysoap:synthetic-reference:cnc-gateway:v1"
+                 schemaLocation="cnc-gateway-riferimento.xsd"/>
+    </xs:schema>
+  </wsdl:types>
+
+  <!-- ============================ Messaggi ============================ -->
+  <wsdl:message name="GetMachineIdentityRequest">
+    <wsdl:part name="parameters" element="tns:GetMachineIdentity"/>
+  </wsdl:message>
+  <wsdl:message name="GetMachineIdentityResponse">
+    <wsdl:part name="parameters" element="tns:GetMachineIdentityResponse"/>
+  </wsdl:message>
+
+  <wsdl:message name="GetMachineStateRequest">
+    <wsdl:part name="parameters" element="tns:GetMachineState"/>
+  </wsdl:message>
+  <wsdl:message name="GetMachineStateResponse">
+    <wsdl:part name="parameters" element="tns:GetMachineStateResponse"/>
+  </wsdl:message>
+
+  <wsdl:message name="GetActiveAlarmsRequest">
+    <wsdl:part name="parameters" element="tns:GetActiveAlarms"/>
+  </wsdl:message>
+  <wsdl:message name="GetActiveAlarmsResponse">
+    <wsdl:part name="parameters" element="tns:GetActiveAlarmsResponse"/>
+  </wsdl:message>
+
+  <wsdl:message name="GetPartCountersRequest">
+    <wsdl:part name="parameters" element="tns:GetPartCounters"/>
+  </wsdl:message>
+  <wsdl:message name="GetPartCountersResponse">
+    <wsdl:part name="parameters" element="tns:GetPartCountersResponse"/>
+  </wsdl:message>
+
+  <wsdl:message name="GetParameterRequest">
+    <wsdl:part name="parameters" element="tns:GetParameter"/>
+  </wsdl:message>
+  <wsdl:message name="GetParameterResponse">
+    <wsdl:part name="parameters" element="tns:GetParameterResponse"/>
+  </wsdl:message>
+
+  <wsdl:message name="ServiceFaultMessage">
+    <wsdl:part name="fault" element="tns:ServiceFault"/>
+  </wsdl:message>
+
+  <!-- ========================== PortType ========================== -->
+  <!-- Solo operazioni di lettura. -->
+  <wsdl:portType name="CncGatewayReadOnlyPortType">
+    <wsdl:operation name="GetMachineIdentity">
+      <wsdl:documentation xml:lang="it">Marca, modello, firmware, numero di serie della macchina e prodotto/versione del software intermedio.</wsdl:documentation>
+      <wsdl:input message="tns:GetMachineIdentityRequest"/>
+      <wsdl:output message="tns:GetMachineIdentityResponse"/>
+      <wsdl:fault name="ServiceFault" message="tns:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetMachineState">
+      <wsdl:documentation xml:lang="it">Modo, esecuzione, programma attivo, override.</wsdl:documentation>
+      <wsdl:input message="tns:GetMachineStateRequest"/>
+      <wsdl:output message="tns:GetMachineStateResponse"/>
+      <wsdl:fault name="ServiceFault" message="tns:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveAlarms">
+      <wsdl:documentation xml:lang="it">Allarmi attivi (al massimo 256), con lingua dei messaggi facoltativa.</wsdl:documentation>
+      <wsdl:input message="tns:GetActiveAlarmsRequest"/>
+      <wsdl:output message="tns:GetActiveAlarmsResponse"/>
+      <wsdl:fault name="ServiceFault" message="tns:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetPartCounters">
+      <wsdl:documentation xml:lang="it">Contapezzi e contatori di ciclo (al massimo 64).</wsdl:documentation>
+      <wsdl:input message="tns:GetPartCountersRequest"/>
+      <wsdl:output message="tns:GetPartCountersResponse"/>
+      <wsdl:fault name="ServiceFault" message="tns:ServiceFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetParameter">
+      <wsdl:documentation xml:lang="it">Lettura di un singolo parametro per nome. Nessuna scrittura.</wsdl:documentation>
+      <wsdl:input message="tns:GetParameterRequest"/>
+      <wsdl:output message="tns:GetParameterResponse"/>
+      <wsdl:fault name="ServiceFault" message="tns:ServiceFaultMessage"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <!-- ===================== Binding SOAP 1.2 (preferito) ===================== -->
+  <wsdl:binding name="CncGatewayReadOnlySoap12Binding" type="tns:CncGatewayReadOnlyPortType">
+    <soap12:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetMachineIdentity">
+      <soap12:operation soapAction="urn:example:easysoap:synthetic-reference:cnc-gateway:v1:GetMachineIdentity" soapActionRequired="false" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap12:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetMachineState">
+      <soap12:operation soapAction="urn:example:easysoap:synthetic-reference:cnc-gateway:v1:GetMachineState" soapActionRequired="false" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap12:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveAlarms">
+      <soap12:operation soapAction="urn:example:easysoap:synthetic-reference:cnc-gateway:v1:GetActiveAlarms" soapActionRequired="false" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap12:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPartCounters">
+      <soap12:operation soapAction="urn:example:easysoap:synthetic-reference:cnc-gateway:v1:GetPartCounters" soapActionRequired="false" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap12:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetParameter">
+      <soap12:operation soapAction="urn:example:easysoap:synthetic-reference:cnc-gateway:v1:GetParameter" soapActionRequired="false" style="document"/>
+      <wsdl:input><soap12:body use="literal"/></wsdl:input>
+      <wsdl:output><soap12:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap12:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <!-- ===================== Binding SOAP 1.1 (ripiego) ===================== -->
+  <wsdl:binding name="CncGatewayReadOnlySoap11Binding" type="tns:CncGatewayReadOnlyPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetMachineIdentity">
+      <soap:operation soapAction="urn:example:easysoap:synthetic-reference:cnc-gateway:v1:GetMachineIdentity" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetMachineState">
+      <soap:operation soapAction="urn:example:easysoap:synthetic-reference:cnc-gateway:v1:GetMachineState" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveAlarms">
+      <soap:operation soapAction="urn:example:easysoap:synthetic-reference:cnc-gateway:v1:GetActiveAlarms" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPartCounters">
+      <soap:operation soapAction="urn:example:easysoap:synthetic-reference:cnc-gateway:v1:GetPartCounters" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetParameter">
+      <soap:operation soapAction="urn:example:easysoap:synthetic-reference:cnc-gateway:v1:GetParameter" style="document"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="ServiceFault"><soap:fault name="ServiceFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <!-- ============================ Servizio ============================ -->
+  <!-- Indirizzi segnaposto, solo HTTPS. Il profilo macchina (T-111) fornisce
+       l'indirizzo reale; il client non deve usare questi indirizzi. -->
+  <wsdl:service name="SyntheticReferenceCncGatewayService">
+    <wsdl:documentation xml:lang="it">SINTETICO, DI RIFERIMENTO. Indirizzi non risolvibili (example.invalid).</wsdl:documentation>
+    <wsdl:port name="CncGatewayReadOnlySoap12Port" binding="tns:CncGatewayReadOnlySoap12Binding">
+      <soap12:address location="https://example.invalid/synthetic-reference/cnc-gateway/v1/soap12"/>
+    </wsdl:port>
+    <wsdl:port name="CncGatewayReadOnlySoap11Port" binding="tns:CncGatewayReadOnlySoap11Binding">
+      <soap:address location="https://example.invalid/synthetic-reference/cnc-gateway/v1/soap11"/>
+    </wsdl:port>
+  </wsdl:service>
+
+</wsdl:definitions>

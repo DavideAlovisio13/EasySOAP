@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================================
+  SYNTHETIC REFERENCE SCHEMA - NOT A REAL PRODUCT
+  SCHEMA SINTETICO DI RIFERIMENTO - NON E' IL CONTRATTO DI UN PRODOTTO REALE
+  ============================================================================
+  Progetto EasySOAP, task T-002. Accettato da Davide il 2026-12-10 come
+  documentazione equivalente (prodotto multi-modello); il WSDL reale resta
+  prerequisito di T-112/T-114. Autore: architetto-software, 2026-12-10.
+  Versione 1.0.2-synthetic (seconda verifica sicurezza: caratteri bidi e di
+  formato elencati in modo esplicito oltre a \p{Cf}, U+2028/2029 esclusi,
+  contatori max 19 cifre, IdText non solo spazi, lingua max 35 caratteri).
+  1.0.1: limiti sulle cifre, identificativi senza "..", campi di identita'
+  non vuoti, caratteri di controllo e bidi esclusi.
+
+  Tipi di dato del servizio SOAP sintetico "CNC gateway" in sola lettura,
+  rappresentativo di cio' che un software intermedio (MES/DNC/software del
+  costruttore della macchina) espone per uno o piu' CNC.
+  I nomi dei tipi sono allineati alle entita' del modello dati comune previste
+  dalla specifica e da T-102: MachineState, Alarm, Counter, Parameter
+  (Program solo come riferimento al programma attivo, nessun trasferimento).
+
+  Va sostituito dal WSDL/XSD reale del fornitore appena disponibile
+  (vedi README.md in questa cartella). Non contiene credenziali.
+  ============================================================================
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="urn:example:easysoap:synthetic-reference:cnc-gateway:v1"
+           targetNamespace="urn:example:easysoap:synthetic-reference:cnc-gateway:v1"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified"
+           version="1.0.2-synthetic">
+
+  <xs:annotation>
+    <xs:documentation xml:lang="it">SINTETICO, DI RIFERIMENTO: non descrive un prodotto reale. Tipi del servizio CNC gateway di sola lettura (EasySOAP T-002).</xs:documentation>
+  </xs:annotation>
+
+  <!-- ===================== Tipi semplici con limiti ===================== -->
+  <!-- I limiti di lunghezza servono anche ai test di robustezza del parser
+       (T-105, T-014): il client deve rifiutare valori fuori schema.
+       Nota XSD: piu' xs:pattern nello STESSO passo di restrizione sono in OR;
+       per avere un AND (es. "caratteri ammessi" E "niente ..") si usa una
+       restrizione a due passi (tipo *Chars + tipo finale). -->
+
+  <!-- Identificativo macchina: primo carattere alfanumerico, poi alfanumerici,
+       punto, trattino basso, trattino; 1-64 caratteri; ".." vietato.
+       NON e' un percorso: il client non lo usa mai per costruire percorsi. -->
+  <xs:simpleType name="MachineIdChars">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9][A-Za-z0-9._\-]{0,63}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="MachineId">
+    <xs:annotation><xs:documentation xml:lang="it">Identificativo della macchina nel software intermedio (un intermedio puo' servire piu' CNC). Non e' un percorso.</xs:documentation></xs:annotation>
+    <xs:restriction base="tns:MachineIdChars">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="64"/>
+      <!-- nessun ".." (sequenze di caratteri non-punto separate da un solo punto) -->
+      <xs:pattern value="([^.]|\.[^.])*\.?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Testo libero breve: nessun carattere di controllo (Cc) ne' di formato
+       (Cf: controlli bidi U+202A-202E/U+2066-2069, zero-width, ecc.).
+       Alcuni validatori (es. libxml2 2.14) usano tabelle Unicode vecchie per
+       \p{Cf}: U+061C, U+180E, U+2064, U+2066-2069 sono quindi elencati anche
+       in modo esplicito, insieme ai separatori di riga/paragrafo U+2028/2029. -->
+  <xs:simpleType name="ShortText">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="128"/>
+      <xs:pattern value="[^\p{Cc}\p{Cf}&#x61C;&#x180E;&#x2028;&#x2029;&#x2064;&#x2066;-&#x2069;]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Campi di identita' e identificativi: come ShortText ma non vuoti e con
+       almeno un carattere diverso da spazi (inclusi NBSP e altri separatori Z). -->
+  <xs:simpleType name="IdText">
+    <xs:restriction base="tns:ShortText">
+      <xs:minLength value="1"/>
+      <xs:pattern value=".*[^\s\p{Z}].*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Testo libero lungo (messaggi, valori, percorsi informativi): ammessi solo
+       TAB, LF e CR tra i caratteri di controllo; nessun carattere Cf (con la
+       stessa lista esplicita di ShortText). -->
+  <xs:simpleType name="LongText">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="1024"/>
+      <xs:pattern value="([^\p{Cc}\p{Cf}&#x61C;&#x180E;&#x2028;&#x2029;&#x2064;&#x2066;-&#x2069;]|[\t\n\r])*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Nome parametro: primo carattere alfanumerico (quindi niente "/" iniziale),
+       1-128 caratteri; ".." vietato. NON e' un percorso. -->
+  <xs:simpleType name="ParameterNameChars">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9][A-Za-z0-9._:/\[\]\-]{0,127}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ParameterName">
+    <xs:restriction base="tns:ParameterNameChars">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="128"/>
+      <xs:pattern value="([^.]|\.[^.])*\.?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Percentuale 0-300 con al massimo 2 decimali. totalDigits/fractionDigits
+       agiscono sul valore; il pattern limita anche la forma lessicale (niente
+       zeri iniziali o finali a migliaia), cosi' il numero di cifre e' limitato. -->
+  <xs:simpleType name="Percent">
+    <xs:restriction base="xs:decimal">
+      <xs:totalDigits value="5"/>
+      <xs:fractionDigits value="2"/>
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="300"/>
+      <xs:pattern value="[0-9]{1,3}(\.[0-9]{1,2})?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Numero di blocco: intero senza segno a 32 bit, al massimo 10 cifre. -->
+  <xs:simpleType name="BlockNumber">
+    <xs:restriction base="xs:unsignedInt">
+      <xs:pattern value="[0-9]{1,10}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Valori ispirati al vocabolario MTConnect (ControllerMode, Execution) per
+       facilitare la mappatura comune tra plugin; non e' una dipendenza. -->
+  <xs:simpleType name="ControllerMode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AUTOMATIC"/>
+      <xs:enumeration value="SEMI_AUTOMATIC"/>
+      <xs:enumeration value="MANUAL_DATA_INPUT"/>
+      <xs:enumeration value="MANUAL"/>
+      <xs:enumeration value="EDIT"/>
+      <xs:enumeration value="UNAVAILABLE"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Execution">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ACTIVE"/>
+      <xs:enumeration value="READY"/>
+      <xs:enumeration value="INTERRUPTED"/>
+      <xs:enumeration value="FEED_HOLD"/>
+      <xs:enumeration value="STOPPED"/>
+      <xs:enumeration value="OPTIONAL_STOP"/>
+      <xs:enumeration value="PROGRAM_STOPPED"/>
+      <xs:enumeration value="PROGRAM_COMPLETED"/>
+      <xs:enumeration value="UNAVAILABLE"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AlarmSeverity">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FAULT"/>
+      <xs:enumeration value="WARNING"/>
+      <xs:enumeration value="INFO"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CounterKind">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PART_COUNT"/>
+      <xs:enumeration value="PART_TARGET"/>
+      <xs:enumeration value="PART_TOTAL"/>
+      <xs:enumeration value="PART_REJECTED"/>
+      <xs:enumeration value="CYCLE_COUNT"/>
+      <xs:enumeration value="OTHER"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ParameterDataType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="STRING"/>
+      <xs:enumeration value="INTEGER"/>
+      <xs:enumeration value="DECIMAL"/>
+      <xs:enumeration value="BOOLEAN"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FaultCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="MACHINE_NOT_FOUND"/>
+      <xs:enumeration value="PARAMETER_NOT_FOUND"/>
+      <xs:enumeration value="ACCESS_DENIED"/>
+      <xs:enumeration value="MACHINE_UNAVAILABLE"/>
+      <xs:enumeration value="INVALID_REQUEST"/>
+      <xs:enumeration value="INTERNAL_ERROR"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Valore di contatore: xs:long con al massimo 19 cifre lessicali (i facet
+       numerici non vedono gli zeri iniziali). -->
+  <xs:simpleType name="CounterValue">
+    <xs:restriction base="xs:long">
+      <xs:pattern value="-?[0-9]{1,19}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Codice lingua (BCP 47) limitato a 35 caratteri. -->
+  <xs:simpleType name="LanguageCode">
+    <xs:restriction base="xs:language">
+      <xs:maxLength value="35"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===================== Tipi complessi (modello dati) ===================== -->
+
+  <xs:complexType name="MachineIdentity">
+    <xs:annotation><xs:documentation xml:lang="it">Identita' della macchina e del software intermedio. L'impronta del WSDL va legata a gatewayProduct/gatewayVersion oltre che a famiglia e firmware del CNC (T-002, conclusione 2).</xs:documentation></xs:annotation>
+    <xs:sequence>
+      <xs:element name="machineId" type="tns:MachineId"/>
+      <xs:element name="manufacturer" type="tns:IdText"/>
+      <xs:element name="model" type="tns:IdText"/>
+      <xs:element name="controlFamily" type="tns:IdText" minOccurs="0">
+        <xs:annotation><xs:documentation xml:lang="it">Facoltativo: famiglia del controllo, confrontabile con gli id di data/cnc_controls_db.json.</xs:documentation></xs:annotation>
+      </xs:element>
+      <xs:element name="firmwareVersion" type="tns:IdText"/>
+      <xs:element name="serialNumber" type="tns:IdText"/>
+      <xs:element name="gatewayProduct" type="tns:IdText"/>
+      <xs:element name="gatewayVersion" type="tns:IdText"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ProgramRef">
+    <xs:annotation><xs:documentation xml:lang="it">Riferimento al programma attivo (sottoinsieme dell'entita' Program). Nessun contenuto del programma.</xs:documentation></xs:annotation>
+    <xs:sequence>
+      <xs:element name="name" type="tns:IdText"/>
+      <!-- path e' solo informativo (da mostrare nei Dettagli tecnici):
+           il client non lo usa mai come percorso locale. -->
+      <xs:element name="path" type="tns:LongText" minOccurs="0"/>
+      <xs:element name="blockNumber" type="tns:BlockNumber" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Overrides">
+    <xs:sequence>
+      <xs:element name="feedPercent" type="tns:Percent"/>
+      <xs:element name="spindlePercent" type="tns:Percent"/>
+      <xs:element name="rapidPercent" type="tns:Percent" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="MachineState">
+    <xs:sequence>
+      <xs:element name="machineId" type="tns:MachineId"/>
+      <xs:element name="timestamp" type="xs:dateTime"/>
+      <xs:element name="mode" type="tns:ControllerMode"/>
+      <xs:element name="execution" type="tns:Execution"/>
+      <xs:element name="activeProgram" type="tns:ProgramRef" minOccurs="0"/>
+      <xs:element name="overrides" type="tns:Overrides" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Alarm">
+    <xs:sequence>
+      <xs:element name="alarmId" type="tns:IdText"/>
+      <xs:element name="code" type="tns:IdText"/>
+      <xs:element name="severity" type="tns:AlarmSeverity"/>
+      <xs:element name="category" type="tns:ShortText" minOccurs="0"/>
+      <xs:element name="message" type="tns:LongText"/>
+      <xs:element name="language" type="tns:LanguageCode" minOccurs="0"/>
+      <xs:element name="raisedAt" type="xs:dateTime"/>
+      <xs:element name="acknowledged" type="xs:boolean"/>
+      <xs:element name="source" type="tns:ShortText" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Counter">
+    <xs:sequence>
+      <xs:element name="name" type="tns:IdText"/>
+      <xs:element name="kind" type="tns:CounterKind"/>
+      <xs:element name="value" type="tns:CounterValue"/>
+      <xs:element name="target" type="tns:CounterValue" minOccurs="0"/>
+      <xs:element name="lastResetAt" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="timestamp" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="Parameter">
+    <xs:sequence>
+      <xs:element name="name" type="tns:ParameterName"/>
+      <xs:element name="value" type="tns:LongText"/>
+      <xs:element name="dataType" type="tns:ParameterDataType"/>
+      <xs:element name="unit" type="tns:ShortText" minOccurs="0"/>
+      <xs:element name="timestamp" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===================== Messaggi (document/literal wrapped) ===================== -->
+
+  <xs:complexType name="MachineRequest">
+    <xs:sequence>
+      <xs:element name="machineId" type="tns:MachineId"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="GetMachineIdentity" type="tns:MachineRequest"/>
+  <xs:element name="GetMachineIdentityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="identity" type="tns:MachineIdentity"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="GetMachineState" type="tns:MachineRequest"/>
+  <xs:element name="GetMachineStateResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="state" type="tns:MachineState"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="GetActiveAlarms">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="machineId" type="tns:MachineId"/>
+        <xs:element name="language" type="tns:LanguageCode" minOccurs="0"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActiveAlarmsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="timestamp" type="xs:dateTime"/>
+        <xs:element name="alarm" type="tns:Alarm" minOccurs="0" maxOccurs="256"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="GetPartCounters" type="tns:MachineRequest"/>
+  <xs:element name="GetPartCountersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="counter" type="tns:Counter" minOccurs="0" maxOccurs="64"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="GetParameter">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="machineId" type="tns:MachineId"/>
+        <xs:element name="name" type="tns:ParameterName"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetParameterResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="parameter" type="tns:Parameter"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Dettaglio dei SOAP Fault. Il messaggio e' tecnico (per log e diagnosi):
+       il testo per l'operatore lo produce l'agente, in italiano semplice. -->
+  <xs:element name="ServiceFault">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="code" type="tns:FaultCode"/>
+        <xs:element name="message" type="tns:LongText"/>
+        <xs:element name="retryable" type="xs:boolean"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

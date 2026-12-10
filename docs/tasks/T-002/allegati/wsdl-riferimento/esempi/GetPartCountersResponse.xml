@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SINTETICO, DI RIFERIMENTO: esempio di contenuto del soap:Body, dati inventati. -->
+<GetPartCountersResponse xmlns="urn:example:easysoap:synthetic-reference:cnc-gateway:v1">
+  <counter>
+    <name>PARTS_SHIFT</name>
+    <kind>PART_COUNT</kind>
+    <value>137</value>
+    <target>400</target>
+    <lastResetAt>2026-12-10T06:00:00Z</lastResetAt>
+    <timestamp>2026-12-10T09:30:00Z</timestamp>
+  </counter>
+  <counter>
+    <name>PARTS_TOTAL</name>
+    <kind>PART_TOTAL</kind>
+    <value>58210</value>
+    <timestamp>2026-12-10T09:30:00Z</timestamp>
+  </counter>
+</GetPartCountersResponse>

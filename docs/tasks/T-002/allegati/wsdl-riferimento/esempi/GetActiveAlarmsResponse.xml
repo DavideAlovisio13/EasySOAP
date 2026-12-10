@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SINTETICO, DI RIFERIMENTO: esempio di contenuto del soap:Body, dati inventati. -->
+<GetActiveAlarmsResponse xmlns="urn:example:easysoap:synthetic-reference:cnc-gateway:v1">
+  <timestamp>2026-12-10T09:30:00Z</timestamp>
+  <alarm>
+    <alarmId>SIM-A-0001</alarmId>
+    <code>1001</code>
+    <severity>WARNING</severity>
+    <category>LUBRICATION</category>
+    <message>Livello lubrificante basso (messaggio di esempio)</message>
+    <language>it</language>
+    <raisedAt>2026-12-10T09:12:44Z</raisedAt>
+    <acknowledged>false</acknowledged>
+    <source>PLC</source>
+  </alarm>
+</GetActiveAlarmsResponse>

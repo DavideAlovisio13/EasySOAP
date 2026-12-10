@@ -7,7 +7,7 @@
 | Requisiti | `docs/specifica-tecnica.md`, sezione "Domande aperte" (1–5) |
 | Modulo di partenza | `docs/tasks/T-001/questionario-domande-aperte.md` |
 | Fonte dei dati | `data/cnc_controls_db.json` (schema 1.0, generato il 2026-12-10): 14 famiglie, 34 interfacce |
-| Stato | Bozza da approvare da parte di Davide. WSDL non disponibile |
+| Stato | **Approvato da Davide il 10/12/2026.** Documento risposte approvato; WSDL sintetico di riferimento (`1.0.1-synthetic`) accettato come documentazione equivalente. WSDL reale non disponibile: prerequisito di T-112/T-114 |
 
 ## Sintesi
 
@@ -18,7 +18,7 @@ Risultati principali:
 1. **Nessuna delle 14 famiglie espone un servizio SOAP nativo.** Su 34 interfacce censite nessuna usa SOAP né pubblica un WSDL (verifica sotto). Il presupposto della specifica ("SOAP è il protocollo preferito perché è quello esposto dal CNC aziendale") non trova riscontro nel database: se in azienda esiste un servizio SOAP, quasi certamente lo fornisce un **software intermedio** (del costruttore della macchina, un MES o una supervisione), non il controllo.
 2. **Solo tre famiglie hanno un'interfaccia cifrata e autenticata documentata dal costruttore (conf. A):** SINUMERIK 840D sl/828D, HEIDENHAIN TNC (dove SignAndEncrypt è obbligatorio) e NUM Flexium tramite IIoTgateway, tutte via OPC UA. SINUMERIK ONE ha OPC UA sicuro con conf. B.
 3. **Per le altre famiglie le interfacce documentate non sono sicure** (FOCAS2, MTConnect, comandi Q Haas, LSV2/DNC, S7, SMB, seriale) oppure non sono documentate (conf. D). Il gateway di cella è quindi indispensabile per la maggior parte del parco.
-4. **Il WSDL non può esistere nel repository** finché non si identificano il CNC aziendale e chi fornisce il servizio SOAP. Il criterio resta non soddisfatto: sotto è indicato cosa serve.
+4. **Il WSDL reale non può esistere nel repository** finché non si identificano il CNC aziendale e chi fornisce il servizio SOAP. Al suo posto c'è un WSDL sintetico di riferimento, accettato da Davide il 10/12/2026 come documentazione equivalente (vedi "Stato dei criteri di accettazione").
 
 ### Verifica dell'assenza di SOAP nel database
 
@@ -38,6 +38,8 @@ Limite della verifica: il db raccoglie fonti pubbliche. Per OSAI, ECS, D.Electro
 | [README.md](README.md) | Questo documento: sintesi, tabella comparativa, conclusioni, sezioni 4 e 5 come ipotesi di progetto, stato dei criteri |
 | [schede/](schede/) | Una scheda per famiglia con le sezioni 1–4 del questionario, le domande da porre e le fonti |
 | [strumenti/genera_schede.py](strumenti/genera_schede.py) | Script che rigenera le schede dal db (le valutazioni dell'architetto sono nel dizionario `HAND`); da rilanciare se il db cambia |
+| [allegati/wsdl-riferimento/](allegati/wsdl-riferimento/) | WSDL **sintetico** di riferimento (SOAP 1.2 + 1.1, sola lettura, 5 operazioni), XSD, esempi, `SHA256SUMS` e README con mappatura verso il modello dati comune |
+| [strumenti/verifica_wsdl_riferimento.py](strumenti/verifica_wsdl_riferimento.py) | Verifica offline del WSDL di riferimento (XML senza DTD, solo lettura, solo HTTPS segnaposto, ordine di autenticazione, un esempio per operazione e per il fault, 28 esempi non validi rifiutati, impronte) |
 
 Schede:
 
@@ -124,16 +126,29 @@ Questa sezione non dipende dal controllo. Nessun dato è noto: sono ipotesi di p
 
 | Criterio | Stato | Cosa manca |
 | --- | --- | --- |
-| Documento risposte approvato | Non soddisfatto: bozza pronta (questo README + 14 schede) | Revisione e approvazione di Davide. L'approvazione copre le risposte per famiglia; le risposte per il CNC aziendale restano aperte finché il CNC non è identificato (T-003) |
-| WSDL (o documentazione equivalente) nel repository | Non soddisfatto: nessun controllo del db ha un WSDL | Vedi sotto |
+| Documento risposte approvato | **Soddisfatto**: approvato da Davide il 10/12/2026 (questo README + 14 schede) | Nulla per T-002. Le risposte per il singolo CNC aziendale si completano quando si identificano CNC e software intermedio, fuori da T-002 |
+| WSDL (o documentazione equivalente) nel repository | **Soddisfatto con documentazione equivalente**: [WSDL sintetico di riferimento](allegati/wsdl-riferimento/README.md) `1.0.1-synthetic`, accettato da Davide il 10/12/2026 | Nulla per T-002. Il WSDL reale resta prerequisito di T-112/T-114 (vedi sotto) |
 
-Cosa serve per soddisfare il criterio del WSDL:
+### WSDL sintetico di riferimento (documentazione equivalente accettata)
 
-1. **Davide / Manutenzione**: identificare il CNC aziendale e il prodotto che espone il servizio SOAP (nome, versione, fornitore), compilando le sezioni 1–2 del modulo T-001.
+- File: `allegati/wsdl-riferimento/cnc-gateway-riferimento.wsdl` + `.xsd` (versione `1.0.1-synthetic`), 7 esempi, `SHA256SUMS`. Dichiarato **sintetico** in testa ai file, nel namespace (`urn:example:easysoap:synthetic-reference:cnc-gateway:v1`) e negli indirizzi (`https://example.invalid/...`).
+- Contenuto: servizio SOAP 1.2 con binding SOAP 1.1 di ripiego, **sola lettura**: `GetMachineIdentity`, `GetMachineState`, `GetActiveAlarms`, `GetPartCounters`, `GetParameter`. Tipi allineati alle entità `MachineState`, `Alarm`, `Counter`, `Parameter` (e `Program` come riferimento al programma attivo). Policy solo come documentazione, senza credenziali: TLS 1.2+; autenticazione in ordine di preferenza 1) mTLS, 2) WS-Security firma X.509 con timestamp, 3) UsernameToken digest con credenziali dal vault (come la specifica). In produzione l'agente rifiuta il contratto sintetico (namespace `urn:example:easysoap:synthetic-reference` o host `example.invalid`): requisito per T-105/T-111.
+- Sblocca: T-014 (simulatore), T-104 (recupero e verifica WSDL sul simulatore), T-105 (plugin SOAP), parte client di T-106.
+- Non sblocca: la parte server di T-106, né la validazione sul servizio reale.
+- Verifica: `python3 -I docs/tasks/T-002/strumenti/verifica_wsdl_riferimento.py` → `PASS: 0 failure(s)` (inclusi 28 esempi non validi che devono essere rifiutati e 5 casi limite validi), poi `cd docs/tasks/T-002/allegati/wsdl-riferimento && sha256sum -c SHA256SUMS`.
+- Versione `1.0.1-synthetic`: correzioni della verifica di `specialista-sicurezza-ot` e `qa-tester` (limiti sulle cifre, identificativi senza `..`, campi di identità non vuoti, caratteri di controllo/bidi esclusi, ordine di autenticazione, requisiti per il client nel README del WSDL). L'impronta è cambiata rispetto alla `1.0.0`: T-014 deve usare quella attuale.
+
+**Decisione di Davide (10/12/2026)**: il WSDL sintetico è **accettato** come documentazione equivalente; T-002 e T-003 si chiudono con i documenti di riferimento perché il prodotto è multi-modello. Il WSDL reale resta prerequisito di T-112/T-114. Il rischio che il codice si adatti a nomi inventati è contenuto confinando il contratto nel plugin SOAP e nei profili (vedi README del WSDL, "Cosa NON rappresenta") e con il rifiuto del contratto sintetico in produzione.
+
+### WSDL reale: prerequisito di T-112 e T-114
+
+Nonostante l'accettazione del WSDL sintetico, il WSDL reale del software intermedio serve **prima di T-112 e T-114**, come indicato nel brief del PM: il contratto sintetico non sostituisce il WSDL reale dove serve il servizio vero. Passi per ottenerlo:
+
+1. **Davide / Manutenzione**: identificare il CNC aziendale e il software intermedio che espone il servizio SOAP (fornitore, prodotto, versione, PC su cui gira), compilando le sezioni 1–2 del modulo T-001.
 2. **Fornitore del servizio**: consegnare WSDL, XSD importati, documentazione delle operazioni e versione. In alternativa una persona (IT o Manutenzione, non un agente) scarica il `?wsdl` dal servizio reale.
 3. **Davide**: verificare che licenza o NDA consentano di versionare il WSDL nel repository.
 4. **`specialista-sicurezza-ot`**: controllare che i file non contengano credenziali e valutare se gli indirizzi interni degli endpoint vanno oscurati.
-5. **Architetto**: salvare i file in `docs/tasks/T-002/allegati/wsdl/<fornitore>-<prodotto>-<versione>/` con un file `SHA256SUMS`. Percorso provvisorio, da allineare all'ADR sulla struttura del repository (T-011).
+5. **Architetto**: salvare i file senza modificarli in `docs/tasks/T-002/allegati/wsdl/<fornitore>-<prodotto>-<versione>/` con un file `SHA256SUMS`, confrontarli con la mappatura del WSDL di riferimento e segnalare le differenze a T-014, T-105 e T-111. Percorso provvisorio, da allineare all'ADR sulla struttura del repository (T-011).
 
 ## Domande consolidate per destinatario
 
@@ -172,3 +187,5 @@ Copertura dei protocolli sulle 14 famiglie del database (tra parentesi la confid
 Conseguenze da portare in T-011 (ADR) e T-102 (interfaccia plugin): architettura a plugin per protocollo, profili macchina per famiglia, modello dati comune indipendente dal protocollo. Se il software sarà venduto ad altre aziende, in T-004 si applica il Cyber Resilience Act.
 
 Decisione di Davide (10/12/2026): il prototipo F1 resta SOAP; i plugin OPC UA (T-301) e MTConnect (T-302) passano da F3 a F2. Fase, dipendenze e date sul foglio le modifica Davide.
+
+Decisione di Davide (10/12/2026): il WSDL sintetico di riferimento è accettato come documentazione equivalente e il documento risposte è approvato. Il criterio "WSDL (o documentazione equivalente) nel repository" è soddisfatto; T-002 e T-003 si chiudono con i documenti di riferimento perché il prodotto è multi-modello. Il WSDL reale resta prerequisito di T-112/T-114.

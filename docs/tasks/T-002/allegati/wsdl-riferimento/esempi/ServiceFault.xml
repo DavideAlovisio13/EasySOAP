@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SINTETICO, DI RIFERIMENTO: esempio di contenuto del soap:Body, dati inventati. -->
+<ServiceFault xmlns="urn:example:easysoap:synthetic-reference:cnc-gateway:v1">
+  <code>PARAMETER_NOT_FOUND</code>
+  <message>Parameter SPINDLE.UNKNOWN is not defined for machine SIM-CNC-01</message>
+  <retryable>false</retryable>
+</ServiceFault>

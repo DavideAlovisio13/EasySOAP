@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SINTETICO, DI RIFERIMENTO: esempio di contenuto del soap:Body, dati inventati. -->
+<GetParameterResponse xmlns="urn:example:easysoap:synthetic-reference:cnc-gateway:v1">
+  <parameter>
+    <name>SPINDLE.MAX_RPM</name>
+    <value>12000</value>
+    <dataType>INTEGER</dataType>
+    <unit>rpm</unit>
+    <timestamp>2026-12-10T09:30:00Z</timestamp>
+  </parameter>
+</GetParameterResponse>

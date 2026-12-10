@@ -67,3 +67,7 @@ Indicazioni dal database, da confermare con il censimento fisico:
 | Davide | Confermare perimetro e reparto pilota. Decidere se contattare i costruttori per le interfacce con confidenza D. |
 
 Il file compilato contiene IP e VLAN: consegnare per canale interno, non pubblicare fuori dal repository privato.
+
+## Decisione di Davide (10/12/2026)
+
+Il prodotto deve essere compatibile con il maggior numero possibile di modelli: T-003 si chiude con l'**inventario di riferimento per le 14 famiglie** del database al posto del censimento di un singolo reparto. Il censimento fisico (OT e Manutenzione, sola lettura) resta da fare per ogni sito prima del pilota e della prova in cella (T-114, T-228), usando questo file come base.
