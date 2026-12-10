@@ -170,3 +170,5 @@ Copertura dei protocolli sulle 14 famiglie del database (tra parentesi la confid
 | SOAP nativo | 0 | solo tramite software intermedio |
 
 Conseguenze da portare in T-011 (ADR) e T-102 (interfaccia plugin): architettura a plugin per protocollo, profili macchina per famiglia, modello dati comune indipendente dal protocollo. Se il software sarà venduto ad altre aziende, in T-004 si applica il Cyber Resilience Act.
+
+Decisione di Davide (10/12/2026): il prototipo F1 resta SOAP; i plugin OPC UA (T-301) e MTConnect (T-302) passano da F3 a F2. Fase, dipendenze e date sul foglio le modifica Davide.
